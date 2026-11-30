@@ -165,7 +165,7 @@ public class LoginController {
     @FXML
     private void continueAsGuest() throws IOException {
         ReliefApplication.getInstance().logout();
-        App.setRoot("user_home");
+        App.setRoot("guest_home");
     }
 
     @FXML

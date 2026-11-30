@@ -23,7 +23,7 @@ private void btnLoginClicked() throws IOException {
 
 @FXML
 private void btnCreateAccountClicked() throws IOException {
-    App.setRoot("signup");
+    App.setRoot("choose_role");
 }
 
 @FXML

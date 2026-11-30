@@ -44,6 +44,6 @@ public class GuestHomeController {
 
     @FXML
     private void btnCreateAccountClicked() throws IOException {
-        App.setRoot("signup");
+        App.setRoot("choose_role");
     }
 }
