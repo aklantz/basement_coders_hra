@@ -1,54 +1,135 @@
 package com.controllers;
 
-import java.io.IOException;
-import com.hurricane.App;
+import java.util.ArrayList;
+import com.model.Household;
+import com.model.HouseholdMember;
+import com.model.ReliefApplication;
+import com.model.SafetyStatus;
+import com.model.User;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 
-/** Controls the household screen. */
+/** Your household */
 public class HouseholdController {
     @FXML private Label locationLabel;
     @FXML private Label summaryLabel;
-    @FXML private Label member0Name;
-    @FXML private Label member0Details;
-    @FXML private Label member1Name;
-    @FXML private Label member1Details;
-    @FXML private Label member2Name;
-    @FXML private Label member2Details;
-    @FXML private Label member2Note;
-    @FXML private Label member3Name;
-    @FXML private Label member3Details;
-    @FXML private Label member3Note;
+    @FXML private VBox memberList;
 
-    // These actions will be connected to the household forms when available.
-    @FXML private void editMember0() { editMember(member0Name); }
-    @FXML private void editMember1() { editMember(member1Name); }
-    @FXML private void editMember2() { editMember(member2Name); }
-    @FXML private void editMember3() { editMember(member3Name); }
+    @FXML
+    private void initialize() {
+        ReliefApplication app = ReliefApplication.getInstance();
+        if (!app.isLoggedIn()) {
+            ResidentScreens.goToLogin();
+            return;
+        }
+        User user = app.getCurrentUser();
+        locationLabel.setText(ResidentScreens.cityOf(user));
 
-    private void editMember(Label member) {
-        showMessage("Edit " + member.getText(), "Member editing will be available with the household form.");
+        Household household = app.getMyHousehold();
+        ArrayList<HouseholdMember> members = household == null
+                ? new ArrayList<HouseholdMember>() : household.getMembers();
+        if (members.isEmpty()) {
+            summaryLabel.setText("No members yet. Add the people and pets who live with you.");
+            return;
+        }
+
+        int people = 0;
+        int pets = 0;
+        for (HouseholdMember member : members) {
+            if (member.isPet()) {
+                pets++;
+            } else {
+                people++;
+            }
+            memberList.getChildren().add(memberCard(member, household, user));
+        }
+        summaryLabel.setText(count(people, "person", "people") + " · " + count(pets, "pet", "pets")
+                + ". Keep support needs up to date.");
     }
 
-    @FXML private void addMember() throws IOException {
-        App.setRoot("add_household_member");
+    private VBox memberCard(HouseholdMember member, Household household, User user) {
+        Label name = new Label(member.getName());
+        name.getStyleClass().add("card-title");
+
+        Label details = new Label("Age " + member.getAge() + " · " + describe(member, user));
+        details.getStyleClass().add("subtitle");
+        details.setWrapText(true);
+
+        VBox card = new VBox(10, name, details);
+        card.getStyleClass().add("card");
+
+        String noteText = null;
+        if (member.getMedicalNote() != null && !member.getMedicalNote().trim().isEmpty()) {
+            noteText = "Medical note · " + member.getMedicalNote().trim();
+        } else if (member.isPet()) {
+            noteText = "Pet";
+        }
+        if (noteText != null) {
+            Label note = new Label(noteText);
+            note.setWrapText(true);
+            note.setStyle("-fx-background-color: #E5F0F2; -fx-background-radius: 8; -fx-padding: 10; "
+                    + "-fx-font-weight: bold; -fx-text-fill: #142D45;");
+            card.getChildren().add(note);
+        }
+
+        SafetyStatus status = household.getSafetyStatus(member.getName());
+        if (status != null && household.getLastCheckIn(member.getName()) != null) {
+            Label checkIn = new Label("Last check-in: " + statusText(status) + " · "
+                    + ResidentScreens.when(household.getLastCheckIn(member.getName())));
+            checkIn.getStyleClass().add("hint");
+            checkIn.setWrapText(true);
+            card.getChildren().add(checkIn);
+        }
+
+        Button edit = new Button("Edit");
+        edit.getStyleClass().add("secondary-button");
+        edit.setMaxWidth(Button.USE_PREF_SIZE);
+        edit.setPrefWidth(64);
+        edit.setOnAction(event -> {
+            AddHouseholdMemberController.editing = member;
+            ResidentScreens.go("add_household_member");
+        });
+        card.getChildren().add(edit);
+        return card;
     }
 
-    @FXML private void safetyCheckIn() throws IOException {
-        App.setRoot("safety_check_in");
+    /** "You", "Child", "Adult", "Older adult" or the kind of pet. */
+    static String describe(HouseholdMember member, User user) {
+        if (member.isPet()) {
+            String type = member.getPetType();
+            return type == null || type.trim().isEmpty() || type.equalsIgnoreCase("pet")
+                    ? "Pet" : Character.toUpperCase(type.charAt(0)) + type.substring(1);
+        }
+        if (user != null && member.getName().equalsIgnoreCase(user.getFullName())) {
+            return "You";
+        }
+        if (member.getAge() < 18) {
+            return "Child";
+        }
+        return member.getAge() >= 65 ? "Older adult" : "Adult";
     }
 
-    private void showMessage(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+    static String statusText(SafetyStatus status) {
+        if (status == SafetyStatus.SAFE) {
+            return "Safe";
+        }
+        return status == SafetyStatus.IN_NEED ? "Need help" : "Unknown";
     }
 
-    @FXML private void openHome() throws IOException { App.setRoot("user_home"); }
-    @FXML private void openRequests() throws IOException { App.setRoot("my_requests"); }
-    @FXML private void openSafety() throws IOException { App.setRoot("safety"); }
-    @FXML private void openAccount() throws IOException { App.setRoot("account"); }
+    private static String count(int number, String one, String many) {
+        return number + " " + (number == 1 ? one : many);
+    }
+
+    @FXML private void addMember() {
+        AddHouseholdMemberController.editing = null;
+        ResidentScreens.go("add_household_member");
+    }
+
+    @FXML private void safetyCheckIn() { ResidentScreens.go("safety_check_in"); }
+    @FXML private void openHome() { ResidentScreens.go("user_home"); }
+    @FXML private void openRequests() { ResidentScreens.go("my_requests"); }
+    @FXML private void openSafety() { ResidentScreens.go("safety"); }
+    @FXML private void openAccount() { ResidentScreens.go("account"); }
 }

@@ -452,13 +452,93 @@ public class ReliefApplication {
 
     
     /**
-     * The resident confirms they received their delivery
-	 * The volunteer's task is completed and the request becomes FULFILLED
+     * Gets the user's household 
+     *
+     * @return the household, or null if they haven't created one
+     */
+    public Household getMyHousehold() {
+        if (!isLoggedIn()) {
+            return null;
+        }
+        for (Household household : currentUser.getHouseholds()) {
+            if (currentUser.getUserId().equals(household.getHouseholdOwnerUUID())) {
+                return household;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Adds a person or pet to the logged-in user's household, creating the
+     * household first if the user doesn't have one.
+     *
+     * @param name the member's name
+     * @param age the member's age in years
+     * @param petType the kind of pet, or null for a person
+     * @param medicalNote a medical note, or null if none
+     * @return true if the member was added and saved
+     */
+    public boolean addMemberToMyHousehold(String name, int age, String petType, String medicalNote) {
+        if (!isLoggedIn() || name == null || name.trim().isEmpty() || age < 0 || age > 130) {
+            return false;
+        }
+        Household household = getMyHousehold();
+        if (household == null) {
+            String[] names = currentUser.getFullName() == null ? new String[0]
+                    : currentUser.getFullName().trim().split("\\s+");
+            String householdName = (names.length == 0 ? "My" : names[names.length - 1]) + " household";
+            if (!createHousehold(householdName)) {
+                return false;
+            }
+            household = getMyHousehold();
+        }
+        return addHouseholdMember(household.getHouseholdName(), name.trim(), age,
+                petType, medicalNote == null || medicalNote.trim().isEmpty() ? null : medicalNote.trim());
+    }
+
+    /**
+     * Changes a member of the user's household
+     *
+     * @param name the member's name
+     * @param age the new age in years
+     * @param petType the kind of pet, or null for a person
+     * @param medicalNote the new medical note, or null if none
+     * @return true if the member was changed and saved
+     */
+    public boolean updateMemberOfMyHousehold(String name, int age, String petType, String medicalNote) {
+        Household household = getMyHousehold();
+        if (household == null || age < 0 || age > 130) {
+            return false;
+        }
+        for (HouseholdMember member : household.getMembers()) {
+            if (member.getName().equals(name)) {
+                int oldAge = member.getAge();
+                String oldPet = member.getPetType();
+                String oldNote = member.getMedicalNote();
+                member.setAge(age);
+                member.setPetType(petType);
+                member.setMedicalNote(medicalNote == null || medicalNote.trim().isEmpty()
+                        ? null : medicalNote.trim());
+                if (userDirectory.save()) {
+                    return true;
+                }
+                member.setAge(oldAge);
+                member.setPetType(oldPet);
+                member.setMedicalNote(oldNote);
+                return false;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * The resident confirms they received their delivery. The volunteer's
+     * task is completed (if the volunteer hadn't submitted it yet) and the request
+     * becomes FULFILLED
      *
      * @param requestId the resident's request
      * @return true if the request was marked fulfilled and saved
      */
-
     public boolean confirmMyReceipt(UUID requestId) {
         AidRequest request = aidRequestDirectory.getRequestById(requestId);
         if (request == null || !ResidentRequests.belongsTo(request, currentUser)
@@ -488,7 +568,9 @@ public class ReliefApplication {
     }
 
     /**
-     * The resident reports a problem with their request
+     * The resident reports a problem with their request, such as a
+     * delivery that didn't arrive. The problem is saved with the request so
+     * coordinators can see it
      *
      * @param requestId the resident's request
      * @param problem what went wrong
@@ -510,11 +592,10 @@ public class ReliefApplication {
         }
         return true;
     }
-	
 
     /**
-     * The resident sends an expired request again.
-	 *  A new request is created with the same details, the expired one stays as it was.
+     * The logged-in resident sends an expired request again. A new request is
+     * created with the same details; the expired one stays as it was.
      *
      * @param requestId the expired request
      * @return the new request, or null if it could not be created

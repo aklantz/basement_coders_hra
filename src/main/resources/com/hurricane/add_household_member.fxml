@@ -10,7 +10,7 @@
                     <Region HBox.hgrow="ALWAYS" />
                     <Label styleClass="hint" text="Household" />
                 </HBox>
-                <Label styleClass="title" text="Add a member" />
+                <Label fx:id="titleLabel" styleClass="title" text="Add a member" />
                 <Label styleClass="subtitle" text="Include a person or pet in your household." wrapText="true" />
                 <VBox spacing="8">
                     <Label styleClass="field-label" text="Name *" />
@@ -36,7 +36,7 @@
                 </VBox>
                 <Label styleClass="hint" text="Share only what a coordinator needs to support this member." wrapText="true" />
                 <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" style="-fx-text-fill: #B52E37;" />
-                <Button styleClass="primary-button" text="Save member" onAction="#saveMember" maxWidth="Infinity" prefHeight="52" />
+                <Button fx:id="saveButton" styleClass="primary-button" text="Save member" onAction="#saveMember" maxWidth="Infinity" prefHeight="52" />
                 <Button styleClass="secondary-button" text="Cancel" onAction="#back" maxWidth="Infinity" prefHeight="52" />
             </VBox>
         </StackPane>

@@ -104,8 +104,10 @@ public final class RequestInfo {
         Properties data = ResidentRequests.details(request);
         String needs = data.getProperty("needs", "").trim();
         String other = data.getProperty("otherText", "").trim();
-        if (needs.isEmpty()) {
-            needs = title(request.getCategory());
+        if (needs.isEmpty() || needs.equals(needs.toLowerCase(Locale.ROOT))) {
+            // Older requests only saved the category, such as "water"
+            needs = needs.isEmpty() ? title(request.getCategory())
+                    : Character.toUpperCase(needs.charAt(0)) + needs.substring(1);
         }
         return other.isEmpty() ? needs : needs + " · " + other;
     }

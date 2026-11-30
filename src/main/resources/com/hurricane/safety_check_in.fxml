@@ -2,12 +2,6 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <ScrollPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SafetyCheckInController" stylesheets="@styles.css" fitToWidth="true" hbarPolicy="NEVER" prefWidth="390" prefHeight="800">
-    <fx:define>
-        <ToggleGroup fx:id="status0" />
-        <ToggleGroup fx:id="status1" />
-        <ToggleGroup fx:id="status2" />
-        <ToggleGroup fx:id="status3" />
-    </fx:define>
     <content>
         <StackPane alignment="TOP_CENTER">
             <VBox styleClass="screen" maxWidth="390" spacing="20" minHeight="-Infinity" style="-fx-padding: 16;">
@@ -18,42 +12,9 @@
                 </HBox>
                 <Label styleClass="title" text="Safety check-in" />
                 <Label styleClass="subtitle" text="Choose the latest status for every member." wrapText="true" />
-                <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                    <Label fx:id="member0Name" styleClass="card-title" text="Elena Morales" />
-                    <Label fx:id="member0Details" styleClass="hint" text="You · Age 34" />
-                    <HBox spacing="6">
-                        <ToggleButton text="Safe" toggleGroup="$status0" selected="true" style="-fx-background-color: #087F7A; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Need help" toggleGroup="$status0" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Unknown" toggleGroup="$status0" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                    </HBox>
-                </VBox>
-                <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                    <Label fx:id="member1Name" styleClass="card-title" text="Sofia Morales" />
-                    <Label fx:id="member1Details" styleClass="hint" text="Child · Age 9" />
-                    <HBox spacing="6">
-                        <ToggleButton text="Safe" toggleGroup="$status1" selected="true" style="-fx-background-color: #087F7A; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Need help" toggleGroup="$status1" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Unknown" toggleGroup="$status1" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                    </HBox>
-                </VBox>
-                <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                    <Label fx:id="member2Name" styleClass="card-title" text="Rosa Morales" />
-                    <Label fx:id="member2Details" styleClass="hint" text="Age 68 · Uses a cane" />
-                    <HBox spacing="6">
-                        <ToggleButton text="Safe" toggleGroup="$status2" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Need help" toggleGroup="$status2" selected="true" style="-fx-background-color: #087F7A; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Unknown" toggleGroup="$status2" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                    </HBox>
-                </VBox>
-                <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                    <Label fx:id="member3Name" styleClass="card-title" text="Milo" />
-                    <Label fx:id="member3Details" styleClass="hint" text="Pet · Dog, age 4" />
-                    <HBox spacing="6">
-                        <ToggleButton text="Safe" toggleGroup="$status3" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Need help" toggleGroup="$status3" selected="false" style="-fx-background-color: #E5F0F2; -fx-text-fill: #142D45; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                        <ToggleButton text="Unknown" toggleGroup="$status3" selected="true" style="-fx-background-color: #087F7A; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 9 10; -fx-cursor: hand;" />
-                    </HBox>
-                </VBox>
+                <!-- Member cards are added by SafetyCheckInController -->
+                <VBox fx:id="memberList" spacing="19" />
+                <Label fx:id="errorLabel" styleClass="error-title" wrapText="true" visible="false" managed="false" />
                 <Button styleClass="primary-button" text="Save check-in" onAction="#saveCheckIn" maxWidth="Infinity" prefHeight="52" />
                 <Label styleClass="hint" text="Need help does not dispatch rescue. In immediate danger, call 911 in the US." wrapText="true" minHeight="-Infinity" />
             </VBox>

@@ -265,12 +265,8 @@ public class AccountController {
             return;
         }
 
-        refreshHouseholds();
 
-        shown(
-                householdPanel,
-                !householdPanel.isVisible()
-        );
+        ResidentScreens.go("household");
     }
 
     private void refreshHouseholds() {

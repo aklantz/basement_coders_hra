@@ -27,7 +27,7 @@ public final class ResidentScreens {
     private ResidentScreens() {
     }
 
-    /** Opens a screen. */
+    /** Opens a screen */
     public static void go(String screen) {
         try {
             App.setRoot(screen);
@@ -36,7 +36,17 @@ public final class ResidentScreens {
         }
     }
 
+    /** Sends the user to log in, after the current screen finishes loading. */
+    public static void goToLogin() {
+        Platform.runLater(() -> go("login"));
+    }
 
+    /**
+     * Gets the request picked on My Requests. If nobody is logged in, or no request
+     * was picked, the user is sent to login or back to My Requests.
+     *
+     * @return the request, or null if the screen should not be shown
+     */
     public static AidRequest selectedRequest() {
         if (!ReliefApplication.getInstance().isLoggedIn()) {
             Platform.runLater(() -> go("login"));
@@ -49,7 +59,7 @@ public final class ResidentScreens {
         return RequestInfo.selected;
     }
 
-    /** Opens the full request detail screen for a request */
+    /** Opens the full request detail screen for a request. */
     public static void openDetail(Node anyNodeOnScreen, AidRequest request) {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("request_detail.fxml"));
@@ -63,7 +73,7 @@ public final class ResidentScreens {
         }
     }
 
-    /** The city and state from a user's home address, such as "Charleston, SC". */
+    /** The city and state from a user's home address*/
     public static String cityOf(User user) {
         if (user == null || user.getHomeAddress() == null) {
             return "";
@@ -76,7 +86,7 @@ public final class ResidentScreens {
         return parts[1].trim() + ", " + state;
     }
 
-    /** The volunteer currently helping with a request, or null*/
+    /** The volunteer currently helping with a request */
     public static TaskAssignment activeTask(AidRequest request) {
         TaskAssignment active = null;
         for (TaskAssignment task : request.getAssignments()) {
@@ -87,7 +97,7 @@ public final class ResidentScreens {
         return active;
     }
 
-    /** A volunteer's first name, or "Your volunteer" */
+    /** A volunteer's first name, or "Your volunteer". */
     public static String volunteerName(TaskAssignment task) {
         if (task == null || task.getVolunteer() == null) {
             return "Your volunteer";
@@ -95,6 +105,7 @@ public final class ResidentScreens {
         return RequestInfo.firstName(task.getVolunteer());
     }
 
+    
     public static String when(LocalDateTime time) {
         return time == null ? "" : WHEN.format(time);
     }

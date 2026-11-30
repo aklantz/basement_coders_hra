@@ -19,28 +19,8 @@
                         </HBox>
                         <Label styleClass="title" text="Your household" />
                         <Label fx:id="summaryLabel" styleClass="subtitle" text="3 people · 1 pet. Keep support needs up to date." wrapText="true" minHeight="-Infinity" />
-                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                            <Label fx:id="member0Name" styleClass="card-title" text="Elena Morales" />
-                            <Label fx:id="member0Details" styleClass="subtitle" text="Age 34 · You" wrapText="true" />
-                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember0" maxWidth="-Infinity" prefWidth="64" />
-                        </VBox>
-                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                            <Label fx:id="member1Name" styleClass="card-title" text="Sofia Morales" />
-                            <Label fx:id="member1Details" styleClass="subtitle" text="Age 9 · Child" wrapText="true" />
-                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember1" maxWidth="-Infinity" prefWidth="64" />
-                        </VBox>
-                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                            <Label fx:id="member2Name" styleClass="card-title" text="Rosa Morales" />
-                            <Label fx:id="member2Details" styleClass="subtitle" text="Age 68 · Older adult" wrapText="true" />
-                            <Label fx:id="member2Note" text="Medical note · Uses a cane" wrapText="true" style="-fx-background-color: #E5F0F2; -fx-background-radius: 8; -fx-padding: 10; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
-                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember2" maxWidth="-Infinity" prefWidth="64" />
-                        </VBox>
-                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
-                            <Label fx:id="member3Name" styleClass="card-title" text="Milo" />
-                            <Label fx:id="member3Details" styleClass="subtitle" text="Age 4 · Dog" wrapText="true" />
-                            <Label fx:id="member3Note" text="Pet · Carrier available" wrapText="true" style="-fx-background-color: #E5F0F2; -fx-background-radius: 8; -fx-padding: 10; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
-                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember3" maxWidth="-Infinity" prefWidth="64" />
-                        </VBox>
+                        <!-- Member cards are added by HouseholdController -->
+                        <VBox fx:id="memberList" spacing="19" />
                         <Button styleClass="primary-button" text="Add member" onAction="#addMember" />
                         <Button styleClass="secondary-button" text="Safety check-in" onAction="#safetyCheckIn" />
                         <Label styleClass="hint" text="Medical notes are shared only when needed to coordinate support." wrapText="true" minHeight="-Infinity" />
