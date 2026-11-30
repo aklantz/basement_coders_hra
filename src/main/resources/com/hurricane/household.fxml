@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.HouseholdController"
+            stylesheets="@styles.css" prefWidth="390" prefHeight="800">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <content>
+                <StackPane alignment="TOP_CENTER">
+                    <VBox styleClass="screen" maxWidth="390" spacing="20" minHeight="-Infinity">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <SVGPath content="M 12 2 C 2 -2 -3 12 5 18 C 15 25 25 12 18 5 M 6 5 C 15 0 20 10 12 15 M 10 7 A 3 3 0 1 0 14 11" style="-fx-fill: transparent; -fx-stroke: #087F7A; -fx-stroke-width: 1.3;" />
+                            <Label text="Hurricane Tracker" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="locationLabel" styleClass="hint" text="Tampa, FL" />
+                        </HBox>
+                        <Label styleClass="title" text="Your household" />
+                        <Label fx:id="summaryLabel" styleClass="subtitle" text="3 people · 1 pet. Keep support needs up to date." wrapText="true" minHeight="-Infinity" />
+                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
+                            <Label fx:id="member0Name" styleClass="card-title" text="Elena Morales" />
+                            <Label fx:id="member0Details" styleClass="subtitle" text="Age 34 · You" wrapText="true" />
+                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember0" maxWidth="-Infinity" prefWidth="64" />
+                        </VBox>
+                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
+                            <Label fx:id="member1Name" styleClass="card-title" text="Sofia Morales" />
+                            <Label fx:id="member1Details" styleClass="subtitle" text="Age 9 · Child" wrapText="true" />
+                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember1" maxWidth="-Infinity" prefWidth="64" />
+                        </VBox>
+                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
+                            <Label fx:id="member2Name" styleClass="card-title" text="Rosa Morales" />
+                            <Label fx:id="member2Details" styleClass="subtitle" text="Age 68 · Older adult" wrapText="true" />
+                            <Label fx:id="member2Note" text="Medical note · Uses a cane" wrapText="true" style="-fx-background-color: #E5F0F2; -fx-background-radius: 8; -fx-padding: 10; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
+                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember2" maxWidth="-Infinity" prefWidth="64" />
+                        </VBox>
+                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
+                            <Label fx:id="member3Name" styleClass="card-title" text="Milo" />
+                            <Label fx:id="member3Details" styleClass="subtitle" text="Age 4 · Dog" wrapText="true" />
+                            <Label fx:id="member3Note" text="Pet · Carrier available" wrapText="true" style="-fx-background-color: #E5F0F2; -fx-background-radius: 8; -fx-padding: 10; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
+                            <Button styleClass="secondary-button" text="Edit" onAction="#editMember3" maxWidth="-Infinity" prefWidth="64" />
+                        </VBox>
+                        <Button styleClass="primary-button" text="Add member" onAction="#addMember" />
+                        <Button styleClass="secondary-button" text="Safety check-in" onAction="#safetyCheckIn" />
+                        <Label styleClass="hint" text="Medical notes are shared only when needed to coordinate support." wrapText="true" minHeight="-Infinity" />
+                    </VBox>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox styleClass="nav-bar" alignment="CENTER">
+            <Button styleClass="nav-button" text="Home" onAction="#openHome" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 1 10 L 11 1 L 21 10 M 4 8 L 4 21 L 9 21 L 9 14 L 13 14 L 13 21 L 18 21 L 18 8" /></graphic>
+            </Button>
+            <Button styleClass="nav-button" text="Requests" onAction="#openRequests" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 5 3 L 2 3 L 2 21 L 18 21 L 18 3 L 15 3 M 5 1 L 15 1 L 15 5 L 5 5 Z M 6 10 L 14 10 M 6 14 L 14 14" /></graphic>
+            </Button>
+            <Button styleClass="nav-button" text="Safety" onAction="#openSafety" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 11 1 L 20 5 L 18 15 L 11 22 L 4 15 L 2 5 Z M 7 11 L 10 14 L 15 8" /></graphic>
+            </Button>
+            <Button styleClass="nav-button, nav-active" text="Account" onAction="#openAccount" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 15 6 A 5 5 0 1 1 5 6 A 5 5 0 1 1 15 6 Z M 1 22 C 1 11 19 11 19 22" /></graphic>
+            </Button>
+        </HBox>
+    </bottom>
+</BorderPane>
