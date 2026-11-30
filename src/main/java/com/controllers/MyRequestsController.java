@@ -150,6 +150,22 @@ public class MyRequestsController {
 
     private void showRequest(AidRequest request) {
         if (!belongsTo(request, currentUser())) { navigate("login"); return; }
+        // requests each have their own screen, all others opens the detail screen
+        RequestInfo.selected = request;
+        String screen = null;
+        if (request.getStatus() == RequestStatus.ASSIGNED) {
+            screen = "request_assigned";
+        } else if (request.getStatus() == RequestStatus.IN_PROGRESS) {
+            screen = "request_in_progress";
+        } else if (request.getStatus() == RequestStatus.FULFILLED) {
+            screen = "request_fulfilled";
+        } else if (request.getStatus() == RequestStatus.EXPIRED) {
+            screen = "request_expired";
+        }
+        if (screen != null) {
+            navigate(screen);
+            return;
+        }
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(App.class.getResource("request_detail.fxml"));
             javafx.scene.Parent view = loader.load();

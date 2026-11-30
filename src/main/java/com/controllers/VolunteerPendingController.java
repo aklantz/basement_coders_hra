@@ -25,6 +25,7 @@ public class VolunteerPendingController {
 
     @FXML
     private void btnStormUpdatesClicked() throws IOException {
-        App.setRoot("splashscreen");
+        // Storm updates are on the guest home screen, which needs no account
+        App.setRoot("guest_home");
     }
 }

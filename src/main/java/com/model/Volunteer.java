@@ -1,6 +1,7 @@
 package com.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.UUID;
 
 /**
@@ -11,6 +12,9 @@ import java.util.UUID;
 public class Volunteer extends User {
 
     private RequestCategory specialty;
+    private ArrayList<RequestCategory> skills = new ArrayList<>();
+    private boolean available = true;
+    private ArrayList<UUID> declinedRequests = new ArrayList<>();
 
     /**
      * Creates a volunteer with no specialty selected.
@@ -59,5 +63,49 @@ public class Volunteer extends User {
      */
     public void setSpecialty(RequestCategory specialty) {
         this.specialty = specialty;
+    }
+
+    /**
+     * Gets the kinds of help this volunteer can contribute
+     *
+     * @return the volunteer's skills 
+     */
+    public ArrayList<RequestCategory> getSkills() {
+        return skills;
+    }
+
+    /**
+     * Sets the kinds of help this volunteer can give - first skill is the specialty.
+     *
+     * @param skills the new skills
+     */
+    public void setSkills(ArrayList<RequestCategory> skills) {
+        this.skills = skills == null ? new ArrayList<RequestCategory>() : skills;
+        specialty = this.skills.isEmpty() ? null : this.skills.get(0);
+    }
+
+    /**
+     * Checks whether request categories match volunteer skills
+     *
+     * @param category the category to check
+     * @return true if the volunteer has that skill
+     */
+    public boolean hasSkill(RequestCategory category) {
+        return category != null && (skills.contains(category) || category == specialty);
+    }
+
+    
+    public boolean isAvailable() {
+        return available;
+    }
+
+    
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+
+    
+    public ArrayList<UUID> getDeclinedRequests() {
+        return declinedRequests;
     }
 }

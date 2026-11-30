@@ -20,6 +20,8 @@ public class TaskAssignment {
     private LocalDateTime acceptedAt;
     private LocalDateTime completedAt;
     private TaskStatus status;
+    private boolean offer;
+    private String note = "";
 
     /**
      * Creates a task that starts as PENDING, with the assigned time set to now.
@@ -53,6 +55,57 @@ public class TaskAssignment {
         this.acceptedAt = acceptedAt;
         this.completedAt = completedAt;
         this.status = status;
+    }
+
+    /**
+     * Checks whether this task was offered to the volunteer by a coordinator
+     * and the volunteer has not answered yet
+     *
+     * @return true if the volunteer still needs to accept or decline it
+     */
+    public boolean isOffer() {
+        return offer;
+    }
+
+    /**
+     * Marks whether this task is an unanswered coordinator offer
+     *
+     * @param offer true while the volunteer still needs to answer
+     */
+    public void setOffer(boolean offer) {
+        this.offer = offer;
+    }
+
+    /**
+     * Gets the volunteer's note - such as a delivery note or why it was returned
+     *
+     * @return the note
+     */
+    public String getNote() {
+        return note;
+    }
+
+    /**
+     * Sets the volunteer's note
+     *
+     * @param note the note
+     */
+    public void setNote(String note) {
+        this.note = note == null ? "" : note;
+    }
+
+    
+    public void cancel(String reason) {
+        if (status == TaskStatus.COMPLETED || status == TaskStatus.CANCELLED) {
+            return;
+        }
+        status = TaskStatus.CANCELLED;
+        offer = false;
+        setNote(reason);
+        if (request != null) {
+            request.setShelterId(null);
+            request.updateStatus(RequestStatus.SUBMITTED);
+        }
     }
 
     /**

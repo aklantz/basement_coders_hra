@@ -42,6 +42,9 @@ public class DataConstants {
     protected static final String USER_SAFETY_STATUS = "safetyStatus";
     protected static final String USER_SHELTER_ID = "shelterId";
     protected static final String USER_SPECIALTY = "specialty";
+    protected static final String USER_SKILLS = "skills";
+    protected static final String USER_AVAILABLE = "available";
+    protected static final String USER_DECLINED = "declinedRequests";
 
     // household member keys
     protected static final String MEMBER_AGE = "age";

@@ -6,7 +6,10 @@ import java.util.ArrayList;
 import com.hurricane.App;
 import com.model.ReliefApplication;
 import com.model.USERTYPE;
+import com.model.RequestCategory;
 import com.model.User;
+import com.model.UserDirectory;
+import com.model.Volunteer;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -91,6 +94,17 @@ public class VolunteerSkillsController {
         if (user == null) {
             showError("An account with that email already exists.");
             return;
+        }
+
+        // Save the chosen skills so requests can be matched to them
+        if (user instanceof Volunteer) {
+            ArrayList<RequestCategory> categories = new ArrayList<>();
+            for (String skill : chosen) {
+                categories.add(skill.equals("Debris") ? RequestCategory.DEBRIS_REMOVAL
+                        : RequestCategory.valueOf(skill.toUpperCase(java.util.Locale.ROOT)));
+            }
+            ((Volunteer) user).setSkills(categories);
+            UserDirectory.getInstance().save();
         }
 
         App.setRoot("volunteer_pending");

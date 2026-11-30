@@ -449,4 +449,251 @@ public class ReliefApplication {
         return new ResidentAccount(userDirectory.getUsers(), userDirectory::save)
                 .addMember(currentUser, household, name, age);
     }
+
+    
+    /**
+     * Gets the logged in volunteer
+     *
+     * @return the volunteer, or null if the current user is not a volunteer
+     */
+    public Volunteer getCurrentVolunteer() {
+        return currentUser instanceof Volunteer ? (Volunteer) currentUser : null;
+    }
+
+    /**
+     * Gets the open requests a volunteer could take
+     * Requests the volunteer declined
+     * Requests matching the volunteer's skills come first
+     *
+     * @return the open requests, or an empty list if the user is not a volunteer
+     */
+    public ArrayList<AidRequest> getOpenRequestsForVolunteer() {
+        ArrayList<AidRequest> open = new ArrayList<>();
+        Volunteer volunteer = getCurrentVolunteer();
+        if (volunteer == null) {
+            return open;
+        }
+        for (AidRequest request : aidRequestDirectory.getRequests()) {
+            if (request.getStatus() == RequestStatus.SUBMITTED && !request.isDuplicate()
+                    && !volunteer.getDeclinedRequests().contains(request.getRequestId())
+                    && !isMine(request, volunteer)) {
+                open.add(request);
+            }
+        }
+        open.sort((a, b) -> Boolean.compare(volunteer.hasSkill(b.getCategory()),
+                volunteer.hasSkill(a.getCategory())));
+        return open;
+    }
+
+   
+
+    public TaskAssignment getMyTask(AidRequest request) {
+        Volunteer volunteer = getCurrentVolunteer();
+        if (volunteer == null || request == null) {
+            return null;
+        }
+        TaskAssignment mine = null;
+        for (TaskAssignment task : request.getAssignments()) {
+            if (task.getVolunteer() != null
+                    && task.getVolunteer().getUserId().equals(volunteer.getUserId())) {
+                mine = task;
+            }
+        }
+        return mine;
+    }
+
+    /**
+     * Gets every task the volunteer has except ones they returned
+     *
+     * @return the tasks, newest first
+     */
+    public ArrayList<TaskAssignment> getMyTasks() {
+        ArrayList<TaskAssignment> tasks = new ArrayList<>();
+        for (AidRequest request : getAssignedRequests()) {
+            TaskAssignment task = getMyTask(request);
+            if (task != null && task.getStatus() != TaskStatus.CANCELLED) {
+                tasks.add(task);
+            }
+        }
+        tasks.sort((a, b) -> {
+            if (a.getAssignedAt() == null || b.getAssignedAt() == null) {
+                return 0;
+            }
+            return b.getAssignedAt().compareTo(a.getAssignedAt());
+        });
+        return tasks;
+    }
+
+
+    public boolean acceptRequest(UUID requestId) {
+        AidRequest request = aidRequestDirectory.getRequestById(requestId);
+        if (getCurrentVolunteer() == null || request == null) {
+            return false;
+        }
+        Shelter shelter = null;
+        try {
+            shelter = shelterDirectory.findSuitableShelter(request);
+            if (shelter == null) {
+                shelter = shelterDirectory.findNearestShelter(request);
+            }
+        } catch (Exception exception) {
+            shelter = null;
+        }
+        if (shelter == null) {
+            for (Shelter candidate : shelterDirectory.getShelters()) {
+                if (candidate.getStatus() != ShelterStatus.CLOSED) {
+                    shelter = candidate;
+                    break;
+                }
+            }
+        }
+        return assignRequestToMe(requestId, shelter);
+    }
+
+    /**
+	 * The volunteer accepts an offer from a coordinator.
+	 *
+	 * @param requestId the request that was offered
+	 * @return true if the offer was accepted and saved
+	 */
+    public boolean acceptOffer(UUID requestId) {
+        TaskAssignment task = getMyTask(aidRequestDirectory.getRequestById(requestId));
+        if (task == null || !task.isOffer()) {
+            return false;
+        }
+        task.setOffer(false);
+        if (!aidRequestDirectory.save()) {
+            task.setOffer(true);
+            return false;
+        }
+        return true;
+    }
+
+	/**
+	 * The volunteer starts a task they accepted.
+	 *
+	 * @param requestId the request the task is for
+	 * @return true if the task was started and saved
+	 */
+    public boolean startTask(UUID requestId) {
+        TaskAssignment task = getMyTask(aidRequestDirectory.getRequestById(requestId));
+        if (task == null) {
+            return false;
+        }
+        if (task.getStatus() == TaskStatus.ACCEPTED) {
+            return true;
+        }
+        task.acceptAssignment();
+        return task.getStatus() == TaskStatus.ACCEPTED && aidRequestDirectory.save();
+    }
+
+    /**
+     * The  volunteer submits a finished delivery
+	 * The task becomes COMPLETED
+     * and the request waits for the resident to confirm they received it
+     *
+     * @param requestId the request that was delivered
+     * @param note what was delivered and how
+     * @return true if the delivery was saved
+     */
+    public boolean submitDelivery(UUID requestId, String note) {
+        TaskAssignment task = getMyTask(aidRequestDirectory.getRequestById(requestId));
+        if (task == null) {
+            return false;
+        }
+        if (task.getStatus() == TaskStatus.PENDING) {
+            task.acceptAssignment();
+        }
+        task.confirmCompletion();
+        task.setNote(note);
+        return task.getStatus() == TaskStatus.COMPLETED && aidRequestDirectory.save();
+    }
+
+    /**
+     * The volunteer gives a task back so it can be reassigned
+     *
+     * @param requestId the request to give back
+     * @param reason why the volunteer cannot complete it
+     * @return true if the task was returned and saved
+     */
+    public boolean returnTask(UUID requestId, String reason) {
+        TaskAssignment task = getMyTask(aidRequestDirectory.getRequestById(requestId));
+        if (task == null || task.getStatus() == TaskStatus.COMPLETED
+                || task.getStatus() == TaskStatus.CANCELLED) {
+            return false;
+        }
+        task.cancel(reason);
+        return aidRequestDirectory.save();
+    }
+
+    /**
+     * The n volunteer says an open request is not a good fit, so it
+     * stops showing up in their recommendations
+     *
+     * @param requestId the request to hide
+     * @param reason why it is not a good fit
+     * @return true if the choice was saved
+     */
+    public boolean declineRequest(UUID requestId, String reason) {
+        Volunteer volunteer = getCurrentVolunteer();
+        if (volunteer == null || requestId == null) {
+            return false;
+        }
+        if (!volunteer.getDeclinedRequests().contains(requestId)) {
+            volunteer.getDeclinedRequests().add(requestId);
+        }
+        logAction("DECLINE: " + reason, "AidRequest", requestId);
+        return userDirectory.save();
+    }
+
+    /**
+     * Turns the volunteer's availability on or off.
+     *
+     * @param available true to take new requests
+     * @return true if the change was saved
+     */
+    public boolean setVolunteerAvailable(boolean available) {
+        Volunteer volunteer = getCurrentVolunteer();
+        if (volunteer == null) {
+            return false;
+        }
+        volunteer.setAvailable(available);
+        return userDirectory.save();
+    }
+
+    /**
+     * Changes the volunteer's skills
+     *
+     * @param skills the new skills
+     * @return true if the change was saved
+     */
+    public boolean updateVolunteerSkills(ArrayList<RequestCategory> skills) {
+        Volunteer volunteer = getCurrentVolunteer();
+        if (volunteer == null || skills == null || skills.isEmpty()) {
+            return false;
+        }
+        volunteer.setSkills(skills);
+        return userDirectory.save();
+    }
+
+    /**
+     * Changes the ZIP codes the logged in volunteer serves
+     *
+     * @param zipCodes the ZIP codes, such as "29401, 29403"
+     * @return true if the change was saved
+     */
+
+    public boolean updateVolunteerZipCodes(String zipCodes) {
+        Volunteer volunteer = getCurrentVolunteer();
+        if (volunteer == null || zipCodes == null || zipCodes.trim().isEmpty()) {
+            return false;
+        }
+        volunteer.setHomeAddress(zipCodes.trim());
+        return userDirectory.save();
+    }
+
+    private boolean isMine(AidRequest request, Volunteer volunteer) {
+        return request.getRequester() != null
+                && request.getRequester().getUserId().equals(volunteer.getUserId());
+    }
 }

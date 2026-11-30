@@ -3,6 +3,7 @@ package com.controllers;
 import java.io.IOException;
 
 import com.hurricane.App;
+import com.model.USERTYPE;
 import com.model.User;
 import com.model.ReliefApplication;
 import javafx.application.Platform;
@@ -153,8 +154,12 @@ public class LoginController {
 
         showAuthenticationError(false);
 
-        // Add your application's session handling here if required.
-        App.setRoot("user_home");
+        // Volunteers have their own home screen, everyone else uses the resident one
+        if (user.getType() == USERTYPE.VOLUNTEER) {
+            App.setRoot("volunteer_home");
+        } else {
+            App.setRoot("user_home");
+        }
     }
 
     @FXML

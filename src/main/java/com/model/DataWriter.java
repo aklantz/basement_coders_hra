@@ -135,6 +135,19 @@ public class DataWriter extends DataConstants {
             if (volunteer.getSpecialty() != null) {
                 userJSON.put(USER_SPECIALTY, volunteer.getSpecialty().name());
             }
+
+            JSONArray skillsJSON = new JSONArray();
+            for (RequestCategory skill : volunteer.getSkills()) {
+                skillsJSON.add(skill.name());
+            }
+            userJSON.put(USER_SKILLS, skillsJSON);
+            userJSON.put(USER_AVAILABLE, volunteer.isAvailable());
+
+            JSONArray declinedJSON = new JSONArray();
+            for (java.util.UUID id : volunteer.getDeclinedRequests()) {
+                declinedJSON.add(id.toString());
+            }
+            userJSON.put(USER_DECLINED, declinedJSON);
         }
 
         JSONArray householdsJSON = new JSONArray();
@@ -193,6 +206,8 @@ public class DataWriter extends DataConstants {
             assignmentJSON.put("acceptedAt", formatTime(assignment.getAcceptedAt()));
             assignmentJSON.put("completedAt", formatTime(assignment.getCompletedAt()));
             assignmentJSON.put("status", assignment.getStatus().name());
+            assignmentJSON.put("offer", assignment.isOffer());
+            assignmentJSON.put("note", assignment.getNote());
             assignmentsJSON.add(assignmentJSON);
         }
         requestJSON.put("assignments", assignmentsJSON);

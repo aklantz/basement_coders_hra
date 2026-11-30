@@ -59,6 +59,28 @@ public class DataLoader extends DataConstants {
                             RequestCategory.valueOf((String) userJSON.get(USER_SPECIALTY)));
                 }
 
+                // loading a volunteer's skills, availability and declined requests
+                if (user instanceof Volunteer) {
+                    Volunteer volunteer = (Volunteer) user;
+                    RequestCategory specialty = volunteer.getSpecialty();
+                    if (userJSON.get(USER_SKILLS) != null) {
+                        ArrayList<RequestCategory> skills = new ArrayList<>();
+                        for (Object skill : (JSONArray) userJSON.get(USER_SKILLS)) {
+                            skills.add(RequestCategory.valueOf((String) skill));
+                        }
+                        volunteer.setSkills(skills);
+                    }
+                    if (specialty != null) {
+                        volunteer.setSpecialty(specialty);
+                    }
+                    volunteer.setAvailable(!Boolean.FALSE.equals(userJSON.get(USER_AVAILABLE)));
+                    if (userJSON.get(USER_DECLINED) != null) {
+                        for (Object declined : (JSONArray) userJSON.get(USER_DECLINED)) {
+                            volunteer.getDeclinedRequests().add(UUID.fromString((String) declined));
+                        }
+                    }
+                }
+
                 if (user != null) {
                     user.setAccountStatus(AccountStatus.valueOf((String) userJSON.get(USER_ACCOUNT_STATUS)));
                     user.setSafetyStatus(SafetyStatus.valueOf((String) userJSON.get(USER_SAFETY_STATUS)));
@@ -338,6 +360,8 @@ public class DataLoader extends DataConstants {
                     parseTime((String) assignmentJSON.get("acceptedAt")),
                     parseTime((String) assignmentJSON.get("completedAt")),
                     TaskStatus.valueOf((String) assignmentJSON.get("status")));
+            assignment.setOffer(Boolean.TRUE.equals(assignmentJSON.get("offer")));
+            assignment.setNote((String) assignmentJSON.get("note"));
 
             assignments.add(assignment);
         }
