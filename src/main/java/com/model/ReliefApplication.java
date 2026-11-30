@@ -452,6 +452,97 @@ public class ReliefApplication {
 
     
     /**
+     * The resident confirms they received their delivery
+	 * The volunteer's task is completed and the request becomes FULFILLED
+     *
+     * @param requestId the resident's request
+     * @return true if the request was marked fulfilled and saved
+     */
+
+    public boolean confirmMyReceipt(UUID requestId) {
+        AidRequest request = aidRequestDirectory.getRequestById(requestId);
+        if (request == null || !ResidentRequests.belongsTo(request, currentUser)
+                || (request.getStatus() != RequestStatus.ASSIGNED
+                && request.getStatus() != RequestStatus.IN_PROGRESS)) {
+            return false;
+        }
+        RequestStatus oldStatus = request.getStatus();
+        String oldNote = request.getNote();
+        for (TaskAssignment task : request.getAssignments()) {
+            if (task.getStatus() == TaskStatus.PENDING) {
+                task.acceptAssignment();
+            }
+            if (task.getStatus() == TaskStatus.ACCEPTED) {
+                task.confirmCompletion();
+            }
+        }
+        request.updateStatus(RequestStatus.FULFILLED);
+        saveDetail(request, "receivedAt", java.time.LocalDateTime.now().toString());
+        if (!aidRequestDirectory.save()) {
+            request.updateStatus(oldStatus);
+            request.updateResidentDetails(request.getCategory(), request.getHouseholdSize(),
+                    request.getStreetAddress(), oldNote);
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * The resident reports a problem with their request
+     *
+     * @param requestId the resident's request
+     * @param problem what went wrong
+     * @return true if the problem was saved
+     */
+    public boolean reportProblemWithMyRequest(UUID requestId, String problem) {
+        AidRequest request = aidRequestDirectory.getRequestById(requestId);
+        if (request == null || !ResidentRequests.belongsTo(request, currentUser)
+                || problem == null || problem.trim().isEmpty()) {
+            return false;
+        }
+        String oldNote = request.getNote();
+        saveDetail(request, "problem", problem.trim() + " (reported "
+                + java.time.LocalDateTime.now().withNano(0) + ")");
+        if (!aidRequestDirectory.save()) {
+            request.updateResidentDetails(request.getCategory(), request.getHouseholdSize(),
+                    request.getStreetAddress(), oldNote);
+            return false;
+        }
+        return true;
+    }
+	
+
+    /**
+     * The resident sends an expired request again.
+	 *  A new request is created with the same details, the expired one stays as it was.
+     *
+     * @param requestId the expired request
+     * @return the new request, or null if it could not be created
+     */
+    public AidRequest resubmitMyRequest(UUID requestId) {
+        AidRequest old = aidRequestDirectory.getRequestById(requestId);
+        if (old == null || !ResidentRequests.belongsTo(old, currentUser)
+                || old.getStatus() != RequestStatus.EXPIRED) {
+            return null;
+        }
+        java.util.Properties details = ResidentRequests.details(old);
+        details.remove("receivedAt");
+        details.remove("problem");
+        details.remove("cancelledAt");
+        details.remove("originalNote");
+        return createAidRequest(old.getCategory(), old.getHouseholdSize(),
+                old.getStreetAddress(), ResidentRequests.encodeDetails(details));
+    }
+
+    /** Stores one extra detail in the request's saved form data. */
+    private void saveDetail(AidRequest request, String key, String value) {
+        java.util.Properties details = ResidentRequests.details(request);
+        details.setProperty(key, value);
+        request.updateResidentDetails(request.getCategory(), request.getHouseholdSize(),
+                request.getStreetAddress(), ResidentRequests.encodeDetails(details));
+    }
+
+    /**
      * Gets the logged in volunteer
      *
      * @return the volunteer, or null if the current user is not a volunteer

@@ -1,14 +1,17 @@
 package com.controllers;
 
-import java.io.IOException;
-import com.hurricane.App;
+import java.util.Optional;
+import com.model.AidRequest;
+import com.model.ReliefApplication;
+import com.model.TaskAssignment;
+import com.model.TaskStatus;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 
-/** Controls the in-progress request and receipt confirmation screens. */
+/** R21 Help is on the way, and the R22 receipt confirmation popup. */
 public class RequestInProgressController {
     @FXML private BorderPane mainContent;
     @FXML private StackPane receiptOverlay;
@@ -25,10 +28,42 @@ public class RequestInProgressController {
     @FXML private Label confirmationReference;
     @FXML private Label confirmationNeeds;
 
+    private AidRequest request;
+
+    @FXML
+    private void initialize() {
+        request = ResidentScreens.selectedRequest();
+        if (request == null) {
+            return;
+        }
+        TaskAssignment task = ResidentScreens.activeTask(request);
+        String volunteer = ResidentScreens.volunteerName(task);
+        boolean delivered = task != null && task.getStatus() == TaskStatus.COMPLETED;
+
+        locationLabel.setText(ResidentScreens.cityOf(ReliefApplication.getInstance().getCurrentUser()));
+        referenceLabel.setText(RequestInfo.reference(request) + " · " + RequestInfo.needs(request));
+        if (delivered) {
+            acceptedLabel.setText(volunteer + " marked your delivery as complete");
+            arrivalLabel.setText("Delivered " + ResidentScreens.when(task.getCompletedAt()));
+            deliveryLabel.setText("Please confirm below once you have the supplies.");
+        } else {
+            acceptedLabel.setText(volunteer + " is on the way");
+            arrivalLabel.setText(task == null || task.getAcceptedAt() == null ? ""
+                    : "Updated " + ResidentScreens.when(task.getAcceptedAt()));
+            deliveryLabel.setText("Keep your phone nearby. " + volunteer + " will contact you before arriving.");
+        }
+        needsLabel.setText(RequestInfo.needs(request));
+        householdLabel.setText(RequestInfo.household(request));
+        handoffLabel.setText(RequestInfo.accessNotes(request));
+        volunteerLabel.setText(volunteer + " · Assigned volunteer");
+
+        confirmationLabel.setText("Confirm your delivery from " + volunteer + ".");
+        confirmationReference.setText(RequestInfo.reference(request));
+        confirmationNeeds.setText(RequestInfo.needs(request));
+    }
+
     @FXML
     private void confirmReceipt() {
-        confirmationNeeds.setText(needsLabel.getText());
-        confirmationReference.setText(referenceLabel.getText().split(" · ", 2)[0]);
         mainContent.setDisable(true);
         receiptOverlay.setManaged(true);
         receiptOverlay.setVisible(true);
@@ -42,34 +77,37 @@ public class RequestInProgressController {
     }
 
     @FXML
-    private void receiptReceived() throws IOException {
-        // R23 is a prototype screen; do not change a real request without its ID.
-        if (App.class.getResource("request_fulfilled.fxml") != null) {
-            App.setRoot("request_fulfilled");
-        } else {
-            showMessage("Receipt confirmation", "The fulfilled request screen is not available yet. No request has been changed.");
+    private void receiptReceived() {
+        if (!ReliefApplication.getInstance().confirmMyReceipt(request.getRequestId())) {
+            dismissReceipt();
+            ResidentScreens.showMessage("Receipt confirmation",
+                    "Your confirmation could not be saved. Please try again.");
+            return;
         }
+        ResidentScreens.go("request_fulfilled");
     }
 
     @FXML
     private void reportProblem() {
-        showMessage("Report a problem", "Problem reporting is not connected yet. For immediate danger, call 911 in the US.");
-    }
-
-    @FXML private void back() throws IOException { App.setRoot("request_assigned"); }
-    @FXML private void openRequests() throws IOException { App.setRoot("my_requests"); }
-    @FXML private void openHome() throws IOException { App.setRoot("user_home"); }
-    @FXML private void openSafety() throws IOException { App.setRoot("safety"); }
-    @FXML private void openAccount() throws IOException { App.setRoot("account"); }
-
-    private void showMessage(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        if (referenceLabel.getScene() != null) {
-            alert.initOwner(referenceLabel.getScene().getWindow());
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Report a problem");
+        dialog.setHeaderText("What went wrong with this delivery?\nFor immediate danger, call 911 in the US.");
+        dialog.setContentText("Problem:");
+        Optional<String> problem = dialog.showAndWait();
+        if (!problem.isPresent() || problem.get().trim().isEmpty()) {
+            return;
         }
-        alert.showAndWait();
+        boolean saved = ReliefApplication.getInstance()
+                .reportProblemWithMyRequest(request.getRequestId(), problem.get());
+        dismissReceipt();
+        ResidentScreens.showMessage("Report a problem", saved
+                ? "Thanks. Your report was saved and a coordinator will follow up."
+                : "Your report could not be saved. Please try again.");
     }
+
+    @FXML private void back() { ResidentScreens.go("my_requests"); }
+    @FXML private void openRequests() { ResidentScreens.go("my_requests"); }
+    @FXML private void openHome() { ResidentScreens.go("user_home"); }
+    @FXML private void openSafety() { ResidentScreens.go("safety"); }
+    @FXML private void openAccount() { ResidentScreens.go("account"); }
 }

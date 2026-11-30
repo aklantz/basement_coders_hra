@@ -1,12 +1,13 @@
 package com.controllers;
 
-import java.io.IOException;
-import com.hurricane.App;
+import com.model.AidRequest;
+import com.model.ReliefApplication;
+import com.model.RequestStatus;
+import com.model.TaskAssignment;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 
-/** Controls the assigned request screen. */
+/**Volunteer accepted the resident's request. */
 public class RequestAssignedController {
     @FXML private Label locationLabel;
     @FXML private Label referenceLabel;
@@ -18,46 +19,52 @@ public class RequestAssignedController {
     @FXML private Label handoffLabel;
     @FXML private Label volunteerLabel;
 
-    @FXML
-    private void back() throws IOException {
-        App.setRoot("my_requests");
-    }
+    private AidRequest request;
 
     @FXML
-    private void openHome() throws IOException {
-        App.setRoot("user_home");
+    private void initialize() {
+        request = ResidentScreens.selectedRequest();
+        if (request == null) {
+            return;
+        }
+        TaskAssignment task = ResidentScreens.activeTask(request);
+        String volunteer = ResidentScreens.volunteerName(task);
+
+        locationLabel.setText(ResidentScreens.cityOf(ReliefApplication.getInstance().getCurrentUser()));
+        referenceLabel.setText(RequestInfo.reference(request) + " · " + RequestInfo.needs(request));
+        acceptedLabel.setText(volunteer + " accepted your request");
+        arrivalLabel.setText(task == null || task.getAssignedAt() == null ? "Waiting for an arrival time"
+                : "Accepted " + ResidentScreens.when(task.getAssignedAt()));
+        deliveryLabel.setText(volunteer + " will bring " + RequestInfo.needs(request).toLowerCase()
+                + " and will contact you before arriving.");
+        needsLabel.setText(RequestInfo.needs(request));
+        householdLabel.setText(RequestInfo.household(request));
+        handoffLabel.setText(RequestInfo.accessNotes(request));
+        volunteerLabel.setText(volunteer + " · Assigned volunteer");
     }
 
-    @FXML
-    private void openSafety() throws IOException {
-        App.setRoot("safety");
-    }
 
     @FXML
-    private void openAccount() throws IOException {
-        App.setRoot("account");
-    }
-
-    @FXML
-    private void viewArrivalUpdate() throws IOException {
-        App.setRoot("request_in_progress");
+    private void viewArrivalUpdate() {
+        // Once the volunteer starts the trip it is "in progress"
+        if (request.getStatus() == RequestStatus.IN_PROGRESS) {
+            ResidentScreens.go("request_in_progress");
+        } else if (request.getStatus() == RequestStatus.FULFILLED) {
+            ResidentScreens.go("request_fulfilled");
+        } else {
+            ResidentScreens.showMessage("Arrival update", ResidentScreens.volunteerName(
+                    ResidentScreens.activeTask(request))
+                    + " hasn’t started the trip yet. You’ll see an update here once they’re on the way.");
+        }
     }
 
     @FXML
     private void editRequest() {
-        // Existing request editing requires a selected request ID and permits
-        // changes only before assignment. Do not bypass that restriction.
-        showMessage("Edit request", "Assigned requests cannot currently be edited.");
+        ResidentScreens.openDetail(referenceLabel, request);
     }
 
-    private void showMessage(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        if (referenceLabel.getScene() != null) {
-            alert.initOwner(referenceLabel.getScene().getWindow());
-        }
-        alert.showAndWait();
-    }
+    @FXML private void back() { ResidentScreens.go("my_requests"); }
+    @FXML private void openHome() { ResidentScreens.go("user_home"); }
+    @FXML private void openSafety() { ResidentScreens.go("safety"); }
+    @FXML private void openAccount() { ResidentScreens.go("account"); }
 }
