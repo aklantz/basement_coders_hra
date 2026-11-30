@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterDirectionsController" stylesheets="@styles.css" fitToWidth="true" hbarPolicy="NEVER" prefWidth="390" prefHeight="800">
+ <content><StackPane alignment="TOP_CENTER"><VBox styleClass="screen" maxWidth="390" spacing="20" minHeight="-Infinity">
+  <HBox alignment="CENTER_LEFT"><Button text="← Back" styleClass="back-button" onAction="#back"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="locationLabel" styleClass="hint" wrapText="true" maxWidth="130"/></HBox>
+  <Label text="Shelter directions" styleClass="title"/>
+  <Label fx:id="shelterLabel" text="Selected shelter" styleClass="subtitle" wrapText="true"/>
+  <VBox styleClass="card" minHeight="-Infinity">
+   <Label text="DRIVING" styleClass="tag"/>
+   <Label fx:id="timeLabel" text="Loading directions…" styleClass="big-text" wrapText="true"/>
+   <Label text="From your saved household location" styleClass="subtitle" wrapText="true"/>
+   <Label fx:id="destinationLabel" text="Destination address" styleClass="subtitle" wrapText="true"/>
+  </VBox>
+  <VBox fx:id="stepsBox" styleClass="card" minHeight="-Infinity"><Label text="Loading route…" styleClass="subtitle" wrapText="true"/></VBox>
+  <Label text="Follow official road closures. Never drive through floodwater. Travel time is an estimate." styleClass="hint" wrapText="true"/>
+  <Button fx:id="exportButton" text="Export trip" styleClass="primary-button" onAction="#exportTrip" disable="true" maxWidth="Infinity"/>
+  <Button fx:id="checkInButton" text="Check in at shelter" styleClass="secondary-button" onAction="#checkIn" maxWidth="Infinity"/>
+ </VBox></StackPane></content>
+</ScrollPane>

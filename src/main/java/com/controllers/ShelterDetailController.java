@@ -63,8 +63,9 @@ public class ShelterDetailController {
         checkInButton.setDisable(!available);
     }
 
-    @FXML private void directions() {
-        notice("Directions", "The selected shelter is ready for the R30 directions screen.");
+    @FXML
+    private void directions() throws IOException {
+        App.setRoot("shelter_directions");
     }
     @FXML private void checkIn() {
         notice("Check in", "Resident check-in is not yet available. Confirm your arrival with shelter staff.");
