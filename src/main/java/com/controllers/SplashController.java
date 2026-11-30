@@ -28,6 +28,6 @@ private void btnCreateAccountClicked() throws IOException {
 
 @FXML
 private void btnGuestClicked() throws IOException {
-    App.setRoot("login");
+    App.setRoot("guest_home");
 }
 }

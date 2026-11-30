@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.text.Text?>
+
+<StackPane prefWidth="390" prefHeight="800" stylesheets="@styles.css"
+           xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.controllers.GuestHomeController">
+    <children>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" fx:id="guestContent">
+            <content>
+                <VBox styleClass="screen" spacing="13">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <SVGPath fill="TRANSPARENT" stroke="#087F7A" strokeWidth="1.2"
+                                     content="M 12 2 C 5 2 1 7 2 13 C 3 20 10 24 17 20 M 21 4 C 15 0 7 4 6 11 C 5 17 12 21 17 16 C 21 12 17 6 12 8 C 8 10 10 15 14 14" />
+                            <Label styleClass="app-name" text="Hurricane Tracker" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="hint" text="Tampa, FL" />
+                        </HBox>
+                        <VBox spacing="5">
+                            <Label styleClass="title" text="Storm updates" />
+                            <Label styleClass="subtitle" text="Stay informed. Sign in when you need relief." wrapText="true" />
+                        </VBox>
+                        <VBox spacing="8">
+                            <HBox alignment="CENTER_LEFT" spacing="6">
+                                <Label styleClass="section-title" text="Hurricane Maya" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label styleClass="tag" text="CATEGORY 2" style="-fx-background-color: #FFF0CE; -fx-text-fill: #94600D;" />
+                            </HBox>
+                            <!-- Prototype map; replace with the shared map view when available. -->
+                            <StackPane fx:id="mapContainer" prefHeight="174" minHeight="174" style="-fx-background-color: #DDEEF2; -fx-background-radius: 10;">
+                                <Group>
+                                    <Rectangle width="320" height="160" arcWidth="14" arcHeight="14" fill="#DCECF1" />
+                                    <SVGPath content="M 0 0 L 320 0 L 320 155 L 284 146 L 255 129 L 237 105 L 220 83 L 198 68 L 180 38 L 156 18 L 0 18 Z" fill="#F0F2E7" stroke="#CFDDE0" strokeWidth="0.8" />
+                                    <SVGPath content="M 55 19 V 158 M 110 19 V 158 M 165 19 V 158 M 220 19 V 158 M 275 19 V 158 M 0 67 H 320 M 0 115 H 320" fill="TRANSPARENT" stroke="#C5DADF" strokeWidth="0.6" />
+                                    <SVGPath content="M 103 108 L 157 24 L 244 24 Z" fill="#E8CF92" opacity="0.7" stroke="#B79B58" />
+                                    <SVGPath content="M 103 108 L 202 25" fill="TRANSPARENT" stroke="#465A69" strokeWidth="1.5" style="-fx-stroke-dash-array: 5 4;" />
+                                    <Ellipse centerX="103" centerY="108" radiusX="10" radiusY="7" fill="WHITE" stroke="#B83232" strokeWidth="3" />
+                                    <Circle centerX="219" centerY="72" radius="3" fill="#087F7A" />
+                                    <Text x="228" y="76" text="Tampa" fill="#14304A" style="-fx-font-size: 10px;" />
+                                    <Text x="121" y="113" text="MAYA · CAT 2" fill="#14304A" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
+                                    <Text x="151" y="16" text="24h forecast" fill="#14304A" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
+                                    <Rectangle x="10" y="140" width="81" height="15" arcWidth="6" arcHeight="6" fill="WHITE" />
+                                    <Text x="16" y="151" text="MAP  ━  25 mi" fill="#536879" style="-fx-font-size: 9px;" />
+                                </Group>
+                            </StackPane>
+                            <HBox alignment="CENTER_LEFT">
+                                <Label styleClass="field-label" text="100 mph winds" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label styleClass="hint" text="NNE at 12 mph" />
+                            </HBox>
+                            <Label styleClass="confirm-text" text="OCT 14, 2026 · 10:00 AM EDT" />
+                            <Label styleClass="hint" text="Prototype storm data — not a live forecast." />
+                        </VBox>
+                        <Label styleClass="section-title" text="Essential safety guidance" />
+                        <VBox styleClass="card" spacing="7" style="-fx-padding: 14;">
+                            <Label styleClass="tag" text="SAVED FOR OFFLINE" />
+                            <Label styleClass="box-text" wrapText="true" text="• Follow evacuation orders early. Plan an accessible route and bring medication." />
+                            <Label styleClass="box-text" wrapText="true" text="• Never walk or drive through floodwater." />
+                            <Label styleClass="box-text" wrapText="true" text="• Keep generators outdoors, at least 20 ft from doors and windows." />
+                            <Label styleClass="box-text" wrapText="true" text="• Stay inside until local officials say it’s safe." />
+                        </VBox>
+                        <HBox styleClass="info-box" spacing="10" alignment="TOP_LEFT">
+                            <SVGPath content="M 9 1 A 8 8 0 1 1 9 17 A 8 8 0 1 1 9 1 M 9 7 V 13 M 9 4 V 5" fill="TRANSPARENT" stroke="#087F7A" strokeWidth="1.2" />
+                            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="0">
+                                <Label styleClass="info-title" text="Offline safety pack" wrapText="true" />
+                                <Label styleClass="box-text" wrapText="true" text="Safety checklist is available on this screen. Maps, shelter space and storm alerts still need current verification." />
+                            </VBox>
+                        </HBox>
+                        <Button styleClass="primary-button" text="Request relief" onAction="#btnRequestReliefClicked" />
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+        <!-- R17 sign-in bottom sheet -->
+        <StackPane fx:id="signInOverlay" visible="false" managed="false">
+            <children>
+                <Region styleClass="overlay" />
+                <VBox styleClass="sheet" maxHeight="-Infinity" StackPane.alignment="BOTTOM_CENTER">
+                    <Label styleClass="title" text="Sign in for relief" />
+                    <Label styleClass="subtitle" text="Track requests and keep your household connected." wrapText="true" />
+                    <Button fx:id="loginButton" styleClass="primary-button" text="Log in" onAction="#btnLoginClicked" />
+                    <Button styleClass="secondary-button" text="Create account" onAction="#btnCreateAccountClicked" />
+                    <Button styleClass="secondary-button" text="Not now" onAction="#btnNotNowClicked" />
+                    <Label styleClass="hint" wrapText="true" text="Storm updates and safety tips are always available without an account." />
+                </VBox>
+            </children>
+        </StackPane>
+    </children>
+</StackPane>
