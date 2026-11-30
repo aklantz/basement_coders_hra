@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.RequestAssignedController"
+            stylesheets="@styles.css" prefWidth="390" prefHeight="800">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <content>
+                <StackPane alignment="TOP_CENTER">
+                    <VBox styleClass="screen" maxWidth="390" spacing="19" minHeight="-Infinity">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Button styleClass="back-button" text="←  Back" onAction="#back" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="locationLabel" styleClass="hint" text="Tampa, FL" />
+                        </HBox>
+                        <Label styleClass="title" text="Request assigned" />
+                        <Label fx:id="referenceLabel" styleClass="subtitle" text="HT-261014-082 · Water, food &amp; essentials" wrapText="true" minHeight="-Infinity" />
+                        <Label text="ASSIGNED" style="-fx-background-color: #FFF0D5; -fx-background-radius: 12; -fx-padding: 5 10; -fx-text-fill: #94600D; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
+                            <Label fx:id="acceptedLabel" styleClass="card-title" text="Marcus accepted your request" wrapText="true" minHeight="-Infinity" />
+                            <Label fx:id="arrivalLabel" styleClass="subtitle" text="Expected arrival today · 11:00–11:30 AM EDT" wrapText="true" minHeight="-Infinity" />
+                            <Label fx:id="deliveryLabel" styleClass="subtitle" text="Marcus will bring water, ready-to-eat food and a portable phone charger. He’ll text before arriving." wrapText="true" minHeight="-Infinity" />
+                        </VBox>
+                        <VBox styleClass="card" spacing="10" minHeight="-Infinity">
+                            <Label fx:id="needsLabel" styleClass="card-title" text="Water · Food · Portable phone charger" wrapText="true" minHeight="-Infinity" />
+                            <Label fx:id="householdLabel" styleClass="subtitle" text="3 people · 1 child · 1 adult 65+" wrapText="true" minHeight="-Infinity" />
+                            <Label fx:id="handoffLabel" styleClass="subtitle" text="Front gate handoff · Call before arriving. One older adult uses a cane." wrapText="true" minHeight="-Infinity" />
+                        </VBox>
+                        <Label fx:id="volunteerLabel" styleClass="card-title" text="Marcus · Assigned volunteer" wrapText="true" minHeight="-Infinity" />
+                        <Label styleClass="subtitle" text="Your safe contact is used for delivery updates only." wrapText="true" minHeight="-Infinity" />
+                        <Button styleClass="primary-button" text="View arrival update" onAction="#viewArrivalUpdate" />
+                        <Button styleClass="secondary-button" text="Edit request" onAction="#editRequest" />
+                    </VBox>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox styleClass="nav-bar" alignment="CENTER">
+            <Button styleClass="nav-button" text="Home" onAction="#openHome" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 1 10 L 11 1 L 21 10 M 4 8 L 4 21 L 9 21 L 9 14 L 13 14 L 13 21 L 18 21 L 18 8" /></graphic>
+            </Button>
+            <Button styleClass="nav-button, nav-active" text="Requests" onAction="#back" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 5 3 L 2 3 L 2 21 L 18 21 L 18 3 L 15 3 M 5 1 L 15 1 L 15 5 L 5 5 Z M 6 10 L 14 10 M 6 14 L 14 14" /></graphic>
+            </Button>
+            <Button styleClass="nav-button" text="Safety" onAction="#openSafety" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 11 1 L 20 5 L 18 15 L 11 22 L 4 15 L 2 5 Z M 7 11 L 10 14 L 15 8" /></graphic>
+            </Button>
+            <Button styleClass="nav-button" text="Account" onAction="#openAccount" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                <graphic><SVGPath styleClass="nav-icon" content="M 15 6 A 5 5 0 1 1 5 6 A 5 5 0 1 1 15 6 Z M 1 22 C 1 11 19 11 19 22" /></graphic>
+            </Button>
+        </HBox>
+    </bottom>
+</BorderPane>
