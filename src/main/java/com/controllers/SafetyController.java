@@ -6,6 +6,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import com.hurricane.App;
 import com.model.ReliefApplication;
+import com.model.Shelter;
+import com.model.ShelterStatus;
+import com.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -21,19 +24,18 @@ import javafx.scene.layout.StackPane;
  */
 public class SafetyController {
 
-    // Change these if your destination files have different names.
+    
     private static final String REQUESTS_SCREEN = "my_requests";
     private static final String ACCOUNT_SCREEN = "account";
 
     private static final String CHECKLIST =
             "HURRICANE SAFETY CHECKLIST\n\n"
-            + "1. Follow evacuation instructions promptly. "
-            + "Bring essential medicines and plan a route you can use.\n\n"
-            + "2. Avoid walking or driving through flooded areas.\n\n"
-            + "3. Run generators outdoors, at least 20 feet "
-            + "from doors, windows and vents.\n\n"
-            + "4. Follow official updates before returning "
-            + "after an evacuation.\n\n"
+            + "1. Follow evacuation orders early. "
+            + "Plan an accessible route and bring medication.\n\n"
+            + "2. Never walk or drive through floodwater.\n\n"
+            + "3. Keep generators outdoors, at least 20 ft "
+            + "from doors and windows.\n\n"
+            + "4. Stay inside until local officials say it's safe.\n\n"
             + "For immediate emergency assistance in the US, "
             + "call 911 from a phone. This app does not dispatch rescue.\n\n"
             + "This file does not contain live storm alerts, "
@@ -56,6 +58,19 @@ public class SafetyController {
 
     @FXML
     private BorderPane mainContent;
+
+    @FXML private Label locationLabel;
+    @FXML private Label shelterNameLabel;
+    @FXML private Label shelterStatusLabel;
+    @FXML private Label shelterSpaceLabel;
+    @FXML private Label shelterAddressLabel;
+    @FXML private Label shelterMedicalLabel;
+    @FXML private Label shelterPetsLabel;
+    @FXML private Label shelterUpdatedLabel;
+    @FXML private Button shelterButton;
+
+    /** The shelter shown in the "Nearby shelters" card. */
+    private Shelter nearbyShelter;
 
     @FXML
     private Label offlineTitleLabel;
@@ -80,6 +95,53 @@ public class SafetyController {
         if (Files.isRegularFile(checklistFile)) {
             showSavedChecklistStatus();
         }
+        User user = ReliefApplication.getInstance().getCurrentUser();
+        locationLabel.setText(ResidentScreens.cityOf(user));
+        showNearbyShelter(StormInfo.zipOf(user));
+    }
+
+    /**
+     * Shows an open shelter in the user's ZIP code, or the open shelter with
+     * the most space if none is in their ZIP code
+     */
+    private void showNearbyShelter(String zip) {
+        for (Shelter shelter : ReliefApplication.getInstance().getShelterDirectory()) {
+            if (shelter == null || shelter.getStatus() != ShelterStatus.OPEN) {
+                continue;
+            }
+            boolean inMyZip = !zip.isEmpty() && zip.equals(shelter.getZipCode());
+            if (nearbyShelter == null || inMyZip
+                    || (!zip.equals(nearbyShelter.getZipCode())
+                    && shelter.getRemainingCapacity() > nearbyShelter.getRemainingCapacity())) {
+                nearbyShelter = shelter;
+                if (inMyZip) {
+                    break;
+                }
+            }
+        }
+        if (nearbyShelter == null) {
+            shelterNameLabel.setText("No open shelters right now");
+            shelterStatusLabel.setText("CHECK BACK SOON");
+            shelterSpaceLabel.setText("");
+            shelterAddressLabel.setText("Follow local officials for shelter openings.");
+            shelterMedicalLabel.setText("");
+            shelterPetsLabel.setText("");
+            shelterUpdatedLabel.setText("");
+            shelterButton.setText("View all shelters");
+            return;
+        }
+        Shelter shelter = nearbyShelter;
+        shelterNameLabel.setText(shelter.getName());
+        shelterStatusLabel.setText(shelter.getRemainingCapacity() > 0 ? "Space reported" : "Full");
+        shelterSpaceLabel.setText(shelter.getRemainingCapacity() + " of " + shelter.getCapacity() + " spaces");
+        shelterAddressLabel.setText(shelter.hasAddress() ? shelter.getStreetAddress() + ", "
+                + shelter.getCity() + ", " + shelter.getState() + " " + shelter.getZipCode()
+                : "Address unavailable");
+        shelterMedicalLabel.setText(shelter.hasMedicalStaff() ? "Medical staff on site" : "No medical staff on site");
+        shelterPetsLabel.setText(shelter.acceptsDogs() ? "Dogs accepted" : "Dogs not accepted");
+        shelterUpdatedLabel.setText(shelter.getLastUpdated() == null ? ""
+                : "Reported " + shelter.getLastUpdated().format(
+                        java.time.format.DateTimeFormatter.ofPattern("MMM d · h:mm a")));
     }
 
     @FXML
@@ -123,29 +185,33 @@ public class SafetyController {
     }
 
     private void showSavedChecklistStatus() {
-        offlineTitleLabel.setText("Offline safety checklist saved");
+        offlineTitleLabel.setText("Offline safety pack saved");
 
+        String savedAt = "";
+        try {
+            savedAt = " " + java.time.LocalDateTime.ofInstant(
+                    Files.getLastModifiedTime(checklistFile).toInstant(),
+                    java.time.ZoneId.systemDefault())
+                    .format(java.time.format.DateTimeFormatter.ofPattern("MMM d 'at' h:mm a"));
+        } catch (IOException exception) {
+            savedAt = "";
+        }
         offlineDescriptionLabel.setText(
-                "Checklist saved to this device. Maps, shelter "
-                + "availability and storm alerts still require "
+                "Checklist saved" + savedAt + ". Maps, shelter "
+                + "space and storm alerts still need "
                 + "current information."
         );
     }
 
     @FXML
-    private void showShelterContact() {
-        /*
-         * This entry is sample data from the prototype.
-         * Replace it with your verified shelter model/service.
-         */
-        showInformation(
-                "Shelter contact",
-                "The Riverside shelter entry currently contains "
-                + "sample prototype details.\n\n"
-                + "Confirm real shelter locations, phone numbers "
-                + "and availability with local emergency management "
-                + "before traveling."
-        );
+    private void showShelterContact() throws IOException {
+        // Opens the real shelter's detail page (shelters have no phone number on file)
+        if (nearbyShelter == null) {
+            App.setRoot("shelter_list");
+            return;
+        }
+        ShelterListController.selectShelter(nearbyShelter.getResourceId());
+        App.setRoot("shelter_detail");
     }
 
     @FXML

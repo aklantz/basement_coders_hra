@@ -17,7 +17,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 
 /**
- * Small helpers shared by the resident request and household screens
+ * Small helpers shared by the resident request and household screens.
  */
 public final class ResidentScreens {
 
@@ -27,12 +27,31 @@ public final class ResidentScreens {
     private ResidentScreens() {
     }
 
-    /** Opens a screen */
+    /** Opens a screen. */
     public static void go(String screen) {
         try {
             App.setRoot(screen);
         } catch (IOException exception) {
             showMessage("Something went wrong", "That screen could not be opened.");
+        }
+    }
+
+    /**
+     * Screens shared by residents and volunteers use this
+     * so their navigation buttons lead to the volunteer's own screens
+     *
+     * @param residentScreen screens that resident would go to
+     * @return the matching volunteer screen, or the same screen for everyone else
+     */
+    public static String forRole(String residentScreen) {
+        if (ReliefApplication.getInstance().getCurrentVolunteer() == null) {
+            return residentScreen;
+        }
+        switch (residentScreen) {
+            case "user_home": return "volunteer_home";
+            case "my_requests": return "volunteer_tasks";
+            case "account": return "volunteer_profile";
+            default: return residentScreen;
         }
     }
 
@@ -73,7 +92,7 @@ public final class ResidentScreens {
         }
     }
 
-    /** The city and state from a user's home address*/
+    /** The city and state from a user's home address, such as "Charleston, SC". */
     public static String cityOf(User user) {
         if (user == null || user.getHomeAddress() == null) {
             return "";
@@ -86,7 +105,7 @@ public final class ResidentScreens {
         return parts[1].trim() + ", " + state;
     }
 
-    /** The volunteer currently helping with a request */
+    /** The volunteer currently helping with a request, or null. */
     public static TaskAssignment activeTask(AidRequest request) {
         TaskAssignment active = null;
         for (TaskAssignment task : request.getAssignments()) {
@@ -105,11 +124,12 @@ public final class ResidentScreens {
         return RequestInfo.firstName(task.getVolunteer());
     }
 
-    
+    /** "Nov 30, 2026 · 10:15 AM", or "" when there is no time. */
     public static String when(LocalDateTime time) {
         return time == null ? "" : WHEN.format(time);
     }
 
+    /** Shows a popup. */
     public static void showMessage(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

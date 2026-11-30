@@ -28,6 +28,36 @@ public class SignupController {
     private PasswordField passwordField;
 
     @FXML
+    private Label lengthCheck;
+
+    @FXML
+    private Label strengthCheck;
+
+    @FXML
+    private void initialize() {
+        passwordField.textProperty().addListener((observable, oldText, newText) -> showPasswordChecks(newText));
+    }
+
+    private void showPasswordChecks(String password) {
+        boolean longEnough = password.length() >= 12;
+        boolean strong = longEnough && isStrong(password);
+        lengthCheck.setText((longEnough ? "✓" : "○") + " 12 characters minimum");
+        strengthCheck.setText((strong ? "✓" : "○") + " Strong password");
+        lengthCheck.getStyleClass().setAll(longEnough ? "confirm-text" : "hint");
+        strengthCheck.getStyleClass().setAll(strong ? "confirm-text" : "hint");
+    }
+
+    /** A strong password mixes lowercase, uppercase, numbers, symbols */
+    static boolean isStrong(String password) {
+        int kinds = 0;
+        if (password.matches(".*[a-z].*")) kinds++;
+        if (password.matches(".*[A-Z].*")) kinds++;
+        if (password.matches(".*[0-9].*")) kinds++;
+        if (password.matches(".*[^a-zA-Z0-9].*")) kinds++;
+        return kinds >= 3;
+    }
+
+    @FXML
     private CheckBox agreeCheckBox;
 
     @FXML
@@ -45,6 +75,11 @@ public class SignupController {
 
         if (fullName.isEmpty() || email.isEmpty() || phone.isEmpty() || password.isEmpty()) {
             showError("Please fill in every field.");
+            return;
+        }
+
+        if (password.length() < 12) {
+            showError("Password must be at least 12 characters.");
             return;
         }
 

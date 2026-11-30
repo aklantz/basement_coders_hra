@@ -31,6 +31,11 @@ public class ShelterListController {
         return selectedShelterId;
     }
 
+    /** Picks which shelter the shelter detail screen shows */
+    public static void selectShelter(UUID shelterId) {
+        selectedShelterId = shelterId;
+    }
+
     @FXML private void initialize() {
         User user = ReliefApplication.getInstance().getCurrentUser();
         locationLabel.setText(user == null || user.getHomeAddress() == null
@@ -108,8 +113,8 @@ public class ShelterListController {
     }
 }
 
-    @FXML private void openHome() throws IOException { App.setRoot("user_home"); }
-    @FXML private void openRequests() throws IOException { App.setRoot("my_requests"); }
+    @FXML private void openHome() throws IOException { App.setRoot(ResidentScreens.forRole("user_home")); }
+    @FXML private void openRequests() throws IOException { App.setRoot(ResidentScreens.forRole("my_requests")); }
     @FXML private void openSafety() throws IOException { App.setRoot("safety"); }
-    @FXML private void openAccount() throws IOException { App.setRoot("account"); }
+    @FXML private void openAccount() throws IOException { App.setRoot(ResidentScreens.forRole("account")); }
 }

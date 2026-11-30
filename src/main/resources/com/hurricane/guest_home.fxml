@@ -21,7 +21,7 @@
                                      content="M 12 2 C 5 2 1 7 2 13 C 3 20 10 24 17 20 M 21 4 C 15 0 7 4 6 11 C 5 17 12 21 17 16 C 21 12 17 6 12 8 C 8 10 10 15 14 14" />
                             <Label styleClass="app-name" text="Hurricane Tracker" />
                             <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="hint" text="Tampa, FL" />
+                            <Label fx:id="locationLabel" styleClass="hint" text="" />
                         </HBox>
                         <VBox spacing="5">
                             <Label styleClass="title" text="Storm updates" />
@@ -29,11 +29,11 @@
                         </VBox>
                         <VBox spacing="8">
                             <HBox alignment="CENTER_LEFT" spacing="6">
-                                <Label styleClass="section-title" text="Hurricane Maya" />
+                                <Label fx:id="stormNameLabel" styleClass="section-title" text="Hurricane Maya" />
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="tag" text="CATEGORY 2" style="-fx-background-color: #FFF0CE; -fx-text-fill: #94600D;" />
+                                <Label fx:id="categoryLabel" styleClass="tag" text="CATEGORY 2" style="-fx-background-color: #FFF0CE; -fx-text-fill: #94600D;" />
                             </HBox>
-                            <!-- Prototype map; replace with the shared map view when available. -->
+                            <!-- Storm map drawing; the labels on it come from the hurricane file. -->
                             <StackPane fx:id="mapContainer" prefHeight="174" minHeight="174" style="-fx-background-color: #DDEEF2; -fx-background-radius: 10;">
                                 <Group>
                                     <Rectangle width="320" height="160" arcWidth="14" arcHeight="14" fill="#DCECF1" />
@@ -43,20 +43,20 @@
                                     <SVGPath content="M 103 108 L 202 25" fill="TRANSPARENT" stroke="#465A69" strokeWidth="1.5" style="-fx-stroke-dash-array: 5 4;" />
                                     <Ellipse centerX="103" centerY="108" radiusX="10" radiusY="7" fill="WHITE" stroke="#B83232" strokeWidth="3" />
                                     <Circle centerX="219" centerY="72" radius="3" fill="#087F7A" />
-                                    <Text x="228" y="76" text="Tampa" fill="#14304A" style="-fx-font-size: 10px;" />
-                                    <Text x="121" y="113" text="MAYA · CAT 2" fill="#14304A" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
+                                    <Text fx:id="mapCityText" x="228" y="76" text="Tampa" fill="#14304A" style="-fx-font-size: 10px;" />
+                                    <Text fx:id="mapStormText" x="121" y="113" text="MAYA · CAT 2" fill="#14304A" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
                                     <Text x="151" y="16" text="24h forecast" fill="#14304A" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
                                     <Rectangle x="10" y="140" width="81" height="15" arcWidth="6" arcHeight="6" fill="WHITE" />
                                     <Text x="16" y="151" text="MAP  ━  25 mi" fill="#536879" style="-fx-font-size: 9px;" />
                                 </Group>
                             </StackPane>
                             <HBox alignment="CENTER_LEFT">
-                                <Label styleClass="field-label" text="100 mph winds" />
+                                <Label fx:id="windLabel" styleClass="field-label" text="100 mph winds" />
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="hint" text="NNE at 12 mph" />
+                                <Label fx:id="movementLabel" styleClass="hint" text="NNE at 12 mph" />
                             </HBox>
-                            <Label styleClass="confirm-text" text="OCT 14, 2026 · 10:00 AM EDT" />
-                            <Label styleClass="hint" text="Prototype storm data — not a live forecast." />
+                            <Label fx:id="updatedLabel" styleClass="confirm-text" text="OCT 14, 2026 · 10:00 AM EDT" />
+                            <Label styleClass="hint" text="Not a live forecast. Follow local emergency officials." />
                         </VBox>
                         <Label styleClass="section-title" text="Essential safety guidance" />
                         <VBox styleClass="card" spacing="7" style="-fx-padding: 14;">

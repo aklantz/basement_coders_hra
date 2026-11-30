@@ -8,6 +8,9 @@ public class HurricaneDirectory {
     private ArrayList<ZipCode> zipCodes;
     private int windSpeed;
     private HurricaneCategory category;
+    private String name;
+    private String movement;
+    private String updatedAt;
 
     /**
      * Loads the hurricane from DataLoader
@@ -16,6 +19,9 @@ public class HurricaneDirectory {
         zipCodes = DataLoader.getAffectedZipCodes();
         windSpeed = DataLoader.getWindSpeed();
         category = DataLoader.getHurricaneCategory();
+        name = DataLoader.getHurricaneText("name");
+        movement = DataLoader.getHurricaneText("movement");
+        updatedAt = DataLoader.getHurricaneText("updatedAt");
     }
 
     /**
@@ -41,5 +47,45 @@ public class HurricaneDirectory {
      */
     public int getWindSpeed() {
         return windSpeed;
+    }
+
+    /**
+     * @return the storm's name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * @return which way and how fast the storm is moving
+     */
+    public String getMovement() {
+        return movement;
+    }
+
+    /**
+     * @return when the storm information was last updated
+     */
+    public java.time.LocalDateTime getUpdatedAt() {
+        try {
+            return updatedAt.isEmpty() ? null : java.time.LocalDateTime.parse(updatedAt);
+        } catch (java.time.format.DateTimeParseException exception) {
+            return null;
+        }
+    }
+
+    /**
+     * Checks whether a ZIP code is inside the warning area
+     *
+     * @param zipCode the ZIP code
+     * @return true if the ZIP code is affected by the storm
+     */
+    public boolean isAffected(String zipCode) {
+        for (ZipCode affected : zipCodes) {
+            if (affected.matches(zipCode)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

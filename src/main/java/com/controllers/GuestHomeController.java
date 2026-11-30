@@ -4,8 +4,10 @@ import java.io.IOException;
 import com.hurricane.App;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 
 /**
  * Controls the guest home screen and sign-in prompt (R17).
@@ -20,6 +22,23 @@ public class GuestHomeController {
 
     @FXML
     private Button loginButton;
+
+    @FXML private Label locationLabel;
+    @FXML private Label stormNameLabel;
+    @FXML private Label categoryLabel;
+    @FXML private Label windLabel;
+    @FXML private Label movementLabel;
+    @FXML private Label updatedLabel;
+    @FXML private Text mapCityText;
+    @FXML private Text mapStormText;
+
+    @FXML
+    private void initialize() {
+        // Guests have no saved location, so only the storm details are shown
+        locationLabel.setText("");
+        StormInfo.fill(null, null, null, stormNameLabel, categoryLabel, windLabel,
+                movementLabel, updatedLabel, mapCityText, mapStormText);
+    }
 
     @FXML
     private void btnRequestReliefClicked() {

@@ -44,8 +44,9 @@ public class VolunteerNavController {
 }
 
     @FXML
-    private void goShelters() {
-        // No volunteer shelters screen yet
+    private void goShelters() throws IOException {
+        // Volunteers use the same shelter list as residents
+        App.setRoot("shelter_list");
     }
 
     @FXML

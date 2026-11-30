@@ -174,16 +174,13 @@ public class AccountController {
                 value(user.getPhoneNumber(), "Phone not recorded")
         );
 
-        locationLabel.setText(
-                value(user.getHomeAddress(), "Location not set")
-        );
+        locationLabel.setText(ResidentScreens.cityOf(user));
 
-        primaryLocationButton.setText(
-                value(
-                        user.getHomeAddress(),
-                        "Set your primary location"
-                )
-        );
+        
+        String home = value(user.getHomeAddress(), "");
+        int comma = home.indexOf(',');
+        primaryLocationButton.setText(home.isEmpty() ? "Set your primary location"
+                : "Home · " + (comma < 0 ? home : home.substring(comma + 1).trim()));
     }
 
     @FXML
@@ -265,7 +262,7 @@ public class AccountController {
             return;
         }
 
-
+        
         ResidentScreens.go("household");
     }
 

@@ -2,7 +2,10 @@ package com.controllers;
 
 import java.io.IOException;
 import com.hurricane.App;
+import com.model.AidRequest;
 import com.model.ReliefApplication;
+import com.model.RequestStatus;
+import com.model.ResidentRequests;
 import com.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -12,6 +15,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 
 /**
  * Controls the resident home screen, navigation,
@@ -26,12 +30,24 @@ public class UserHomeController {
      */
     private static final String REQUEST_RELIEF_SCREEN = "request_relief";
     private static final String REQUESTS_SCREEN = "my_requests";
-    private static final String SHELTERS_SCREEN = "shelters";
+    private static final String SHELTERS_SCREEN = "shelter_list";
     private static final String SAFETY_SCREEN = "safety";
     private static final String ACCOUNT_SCREEN = "account";
 
     @FXML
     private Label lbl_welcome;
+
+    @FXML private Label locationLabel;
+    @FXML private Label warningTitle;
+    @FXML private Label warningText;
+    @FXML private Label stormNameLabel;
+    @FXML private Label categoryLabel;
+    @FXML private Label windLabel;
+    @FXML private Label movementLabel;
+    @FXML private Label updatedLabel;
+    @FXML private Text mapCityText;
+    @FXML private Text mapStormText;
+    @FXML private Button viewRequestsButton;
 
     @FXML
     private StackPane mapContainer;
@@ -51,6 +67,13 @@ public class UserHomeController {
     @FXML
     private void initialize() {
         updateWelcomeMessage();
+
+        // Storm card and location come from the hurricane file and the user's address
+        User user = ReliefApplication.getInstance().getCurrentUser();
+        locationLabel.setText(ResidentScreens.cityOf(user));
+        StormInfo.fill(user, warningTitle, warningText, stormNameLabel, categoryLabel,
+                windLabel, movementLabel, updatedLabel, mapCityText, mapStormText);
+        viewRequestsButton.setText("View my requests · " + activeRequests(user) + " active");
 
         // Keep each row's arrow aligned to the button's right edge.
         shelterRow.prefWidthProperty().bind(
@@ -81,7 +104,7 @@ public class UserHomeController {
                 .trim()
                 .split("\\s+")[0];
 
-        lbl_welcome.setText("Good morning, " + firstName);
+        lbl_welcome.setText(VolunteerHomeController.greeting() + ", " + firstName);
     }
 
     @FXML
@@ -152,6 +175,20 @@ public class UserHomeController {
         }
 
         App.setRoot(filename);
+    }
+
+    /** How many of the user's requests are still open */
+    private int activeRequests(User user) {
+        int active = 0;
+        for (AidRequest request : ReliefApplication.getInstance().getRequests()) {
+            if (ResidentRequests.belongsTo(request, user) && !ResidentRequests.isCancelled(request)
+                    && (request.getStatus() == RequestStatus.SUBMITTED
+                    || request.getStatus() == RequestStatus.ASSIGNED
+                    || request.getStatus() == RequestStatus.IN_PROGRESS)) {
+                active++;
+            }
+        }
+        return active;
     }
 
     private boolean isGuest() {

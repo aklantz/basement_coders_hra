@@ -55,7 +55,7 @@
                                           -fx-font-weight: bold;
                                           -fx-text-fill: #142D45;" />
 
-                            <Label text="Manage your household, contact details and preferences."
+                            <Label text="Manage what you share and how you stay informed."
                                    wrapText="true"
                                    minHeight="-Infinity"
                                    maxWidth="Infinity"
@@ -85,7 +85,7 @@
 
                                     <Region HBox.hgrow="ALWAYS" />
 
-                                    <Hyperlink text="Edit"
+                                    <Hyperlink text="Edit profile &amp; contact details"
                                                onAction="#editProfile"
                                                style="-fx-text-fill: #008681;" />
                                 </HBox>
@@ -221,6 +221,8 @@
                                         style="-fx-background-color: #008681; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 14px; -fx-min-height: 50px; -fx-cursor: hand;" />
                             </VBox>
 
+                            <Label text="Location &amp; notifications" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
+
                             <!-- Primary location -->
                             <Label text="Primary location"
                                    style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
@@ -235,7 +237,7 @@
                             <Label text="Critical area alerts"
                                    style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
 
-                            <Button text="Device notifications not enabled"
+                            <Button text="Preference saved · Device permission is off"
                                     onAction="#showAlerts"
                                     maxWidth="Infinity"
                                     style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-color: #D8E3EB; -fx-border-radius: 8px; -fx-text-fill: #008681; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 13px; -fx-min-height: 48px; -fx-cursor: hand;" />
@@ -260,26 +262,28 @@
                             </VBox>
 
                             <!-- Request updates -->
-                            <Label text="Request updates"
+                            <Label text="Relief request updates"
                                    style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
 
-                            <Button text="View updates in My requests"
+                            <Button text="In-app updates and safe-contact messages"
                                     onAction="#openRequests"
                                     maxWidth="Infinity"
                                     style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-color: #D8E3EB; -fx-border-radius: 8px; -fx-text-fill: #008681; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 13px; -fx-min-height: 48px; -fx-cursor: hand;" />
 
                             <!-- Language -->
+                            <Label text="Privacy &amp; accessibility" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
+
                             <Label text="Language"
                                    style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
 
-                            <Label text="English"
+                            <Label text="English · Change language"
                                    style="-fx-font-size: 13px; -fx-text-fill: #587083;" />
 
                             <!-- Accessibility -->
                             <Label text="Accessibility"
                                    style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
 
-                            <Button text="Text size and motion preferences"
+                            <Button text="System text size · Screen-reader labels · Reduce motion"
                                     onAction="#showAccessibility"
                                     maxWidth="Infinity"
                                     style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-color: #D8E3EB; -fx-border-radius: 8px; -fx-text-fill: #008681; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 13px; -fx-min-height: 48px; -fx-cursor: hand;" />
@@ -321,7 +325,7 @@
                                   minHeight="-Infinity"
                                   style="-fx-background-color: #E4F3F0; -fx-background-radius: 9px; -fx-padding: 14px;">
 
-                                <Label text="Permissions &amp; privacy"
+                                <Label text="Location permission"
                                        wrapText="true"
                                        minHeight="-Infinity"
                                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #008681;" />

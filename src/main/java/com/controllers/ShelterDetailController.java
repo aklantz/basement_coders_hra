@@ -78,8 +78,8 @@ public class ShelterDetailController {
         alert.showAndWait();
     }
     @FXML private void back() throws IOException { App.setRoot("shelter_list"); }
-    @FXML private void openHome() throws IOException { App.setRoot("user_home"); }
-    @FXML private void openRequests() throws IOException { App.setRoot("my_requests"); }
+    @FXML private void openHome() throws IOException { App.setRoot(ResidentScreens.forRole("user_home")); }
+    @FXML private void openRequests() throws IOException { App.setRoot(ResidentScreens.forRole("my_requests")); }
     @FXML private void openSafety() throws IOException { App.setRoot("safety"); }
-    @FXML private void openAccount() throws IOException { App.setRoot("account"); }
+    @FXML private void openAccount() throws IOException { App.setRoot(ResidentScreens.forRole("account")); }
 }

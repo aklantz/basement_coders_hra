@@ -440,6 +440,20 @@ public class DataLoader extends DataConstants {
     }
 
     /**
+     * Loads one text value from the hurricane file
+     *
+     * @param key the field to read
+     * @return the value
+     */
+    public static String getHurricaneText(String key) {
+        JSONObject hurricaneJSON = getHurricaneJSON();
+        if (hurricaneJSON == null || hurricaneJSON.get(key) == null) {
+            return "";
+        }
+        return hurricaneJSON.get(key).toString();
+    }
+
+    /**
      * Reads the hurricane file.
      *
      * @return the hurricane's JSON object, or null if reading failed

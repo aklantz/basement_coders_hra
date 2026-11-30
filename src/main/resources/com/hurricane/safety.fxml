@@ -65,7 +65,7 @@
 
                                                 <Region HBox.hgrow="ALWAYS" />
 
-                                                <Label text="Tampa, FL"
+                                                <Label fx:id="locationLabel" text="Tampa, FL"
                                                        style="-fx-font-size: 11px;
                                                               -fx-text-fill: #536879;" />
                                             </children>
@@ -119,7 +119,7 @@
                                                                    -fx-text-fill: #B33535;" />
 
                                                         <Label
-                                                            text="In the US, call 911 when you need immediate police, fire or medical assistance. This app does not dispatch rescue."
+                                                            text="In the US, call 911 for life-threatening injury, rising water trapping you, or immediate danger. This app does not dispatch rescue."
                                                             wrapText="true"
                                                             minHeight="-Infinity"
                                                             style="-fx-font-size: 12px;
@@ -171,7 +171,7 @@
 
                                             <children>
                                                 <Label
-                                                    text="HURRICANE CHECKLIST"
+                                                    text="SAVED FOR OFFLINE"
                                                     style="-fx-background-color: #E4F3F0;
                                                            -fx-background-radius: 12px;
                                                            -fx-padding: 5px 9px;
@@ -180,28 +180,28 @@
                                                            -fx-text-fill: #087F7A;" />
 
                                                 <Label
-                                                    text="• Follow evacuation instructions promptly. Bring essential medicines and plan a route you can use."
+                                                    text="• Follow evacuation orders early. Plan an accessible route and bring medication."
                                                     wrapText="true"
                                                     minHeight="-Infinity"
                                                     style="-fx-font-size: 13px;
                                                            -fx-text-fill: #536879;" />
 
                                                 <Label
-                                                    text="• Avoid walking or driving through flooded areas."
+                                                    text="• Never walk or drive through floodwater."
                                                     wrapText="true"
                                                     minHeight="-Infinity"
                                                     style="-fx-font-size: 13px;
                                                            -fx-text-fill: #536879;" />
 
                                                 <Label
-                                                    text="• Run generators outdoors, at least 20 feet from doors, windows and vents."
+                                                    text="• Keep generators outdoors, at least 20 ft from doors and windows."
                                                     wrapText="true"
                                                     minHeight="-Infinity"
                                                     style="-fx-font-size: 13px;
                                                            -fx-text-fill: #536879;" />
 
                                                 <Label
-                                                    text="• Follow official updates before returning after an evacuation."
+                                                    text="• Stay inside until local officials say it’s safe."
                                                     wrapText="true"
                                                     minHeight="-Infinity"
                                                     style="-fx-font-size: 13px;
@@ -219,7 +219,7 @@
                                             <children>
                                                 <Label
                                                     fx:id="offlineTitleLabel"
-                                                    text="Offline safety checklist"
+                                                    text="Offline safety pack"
                                                     style="-fx-font-size: 13px;
                                                            -fx-font-weight: bold;
                                                            -fx-text-fill: #087F7A;" />
@@ -271,7 +271,7 @@
                                                      -fx-padding: 16px;">
 
                                             <children>
-                                                <Label
+                                                <Label fx:id="shelterNameLabel"
                                                     text="Riverside Community Center"
                                                     wrapText="true"
                                                     minHeight="-Infinity"
@@ -281,7 +281,7 @@
 
                                                 <HBox alignment="CENTER_LEFT">
                                                     <children>
-                                                        <Label
+                                                        <Label fx:id="shelterStatusLabel"
                                                             text="Space reported"
                                                             style="-fx-background-color: #E4F3F0;
                                                                    -fx-background-radius: 12px;
@@ -292,40 +292,40 @@
 
                                                         <Region HBox.hgrow="ALWAYS" />
 
-                                                        <Label text="1.8 mi"
+                                                        <Label fx:id="shelterSpaceLabel" text="1.8 mi"
                                                                style="-fx-font-size: 11px;
                                                                       -fx-text-fill: #536879;" />
                                                     </children>
                                                 </HBox>
 
                                                 <Label
-                                                    text="2100 W River Blvd, Tampa, FL 33607"
+                                                    fx:id="shelterAddressLabel" text="2100 W River Blvd, Tampa, FL 33607"
                                                     wrapText="true"
                                                     minHeight="-Infinity"
                                                     style="-fx-font-size: 12px;
                                                            -fx-text-fill: #536879;" />
 
                                                 <Label
-                                                    text="Step-free entry · Accessible restroom"
+                                                    fx:id="shelterMedicalLabel" text="Step-free entry · Accessible restroom"
                                                     wrapText="true"
                                                     minHeight="-Infinity"
                                                     style="-fx-font-size: 12px;
                                                            -fx-text-fill: #536879;" />
 
                                                 <Label
-                                                    text="Pets in carriers accepted"
+                                                    fx:id="shelterPetsLabel" text="Pets in carriers accepted"
                                                     wrapText="true"
                                                     minHeight="-Infinity"
                                                     style="-fx-font-size: 12px;
                                                            -fx-text-fill: #536879;" />
 
                                                 <Label
-                                                    text="Reported Oct 14 · 9:45 AM EDT"
+                                                    fx:id="shelterUpdatedLabel" text="Reported Oct 14 · 9:45 AM EDT"
                                                     style="-fx-font-size: 10px;
                                                            -fx-text-fill: #536879;" />
 
                                                 <Button
-                                                    text="Call shelter · (813) 555-0186"
+                                                    fx:id="shelterButton" text="View shelter"
                                                     onAction="#showShelterContact"
                                                     maxWidth="Infinity"
                                                     style="-fx-background-color: white;

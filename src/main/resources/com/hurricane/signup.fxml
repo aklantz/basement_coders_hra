@@ -4,6 +4,7 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
@@ -41,6 +42,12 @@
 
                 <Label styleClass="field-label" text="Password *" />
                 <PasswordField fx:id="passwordField" promptText="Password" />
+                <HBox spacing="14">
+                    <children>
+                        <Label fx:id="lengthCheck" styleClass="hint" text="○ 12 characters minimum" />
+                        <Label fx:id="strengthCheck" styleClass="hint" text="○ Strong password" />
+                    </children>
+                </HBox>
 
                 <CheckBox fx:id="agreeCheckBox" wrapText="true"
                           text="I agree to the Terms and Privacy notice. My details may be shared with relief coordinators only when I submit a request." />
