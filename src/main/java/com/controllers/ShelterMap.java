@@ -15,7 +15,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import com.hurricane.App;
 import com.location.Coordinates;
-import com.location.MapTools;
 import com.model.HurricaneDirectory;
 import com.model.ReliefApplication;
 import com.model.Shelter;
@@ -174,18 +173,8 @@ public class ShelterMap extends Region {
         String home = user == null ? null : user.getHomeAddress();
 
         Thread worker = new Thread(() -> {
-            Coordinates me = null;
-            if (home != null && user.getAddress() != null) {
-                me = PLACES.get(home);
-                if (me == null) {
-                    try {
-                        me = MapTools.getInstance().getCoordinates(user.getAddress());
-                        PLACES.put(home, me);
-                    } catch (Exception exception) {
-                        me = null;
-                    }
-                }
-            }
+            // Residents: their street address. Volunteers: their first service ZIP code.
+            Coordinates me = MapPlaces.of(home);
             Map<Shelter, Coordinates> found = new HashMap<>();
             boolean lookedUp = false;
             for (Shelter shelter : shelters) {

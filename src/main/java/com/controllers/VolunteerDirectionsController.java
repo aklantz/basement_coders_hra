@@ -1,9 +1,11 @@
 package com.controllers;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import com.location.Coordinates;
+import com.location.MapTools;
 import com.model.AidRequest;
 import com.model.ReliefApplication;
-import com.model.ShelterDirectory;
 import com.model.TaskAssignment;
 import com.model.TaskStatus;
 import com.model.Volunteer;
@@ -42,20 +44,25 @@ public class VolunteerDirectionsController {
         addressLabel.setText(RequestInfo.street(request) + "\n" + RequestInfo.city(request));
         addStep("Loading directions…");
 
-        String from = startingPoint(ReliefApplication.getInstance().getCurrentVolunteer());
+        Volunteer volunteer = ReliefApplication.getInstance().getCurrentVolunteer();
         String to = request.getStreetAddress();
         Thread worker = new Thread(() -> {
             ArrayList<String> steps = new ArrayList<>();
             double minutes = Double.MAX_VALUE;
             try {
-                steps = ReliefApplication.getInstance().getDirections(from, to);
-                minutes = ShelterDirectory.getInstance().getDrivingMinutes(from, to);
+                // Start at the volunteer's address, or their first service ZIP code
+                Coordinates start = MapPlaces.of(volunteer);
+                Coordinates end = MapPlaces.of(to);
+                if (start != null && end != null) {
+                    MapTools maps = MapTools.getInstance();
+                    steps.addAll(Arrays.asList(maps.getDrivingDirections(start, end)));
+                    minutes = maps.getDrivingTime(start, end) / 60.0;
+                }
             } catch (Exception exception) {
-                steps = new ArrayList<>();
+                steps.clear();
             }
-            ArrayList<String> route = steps;
             double drive = minutes;
-            Platform.runLater(() -> showRoute(route, drive));
+            Platform.runLater(() -> showRoute(steps, drive));
         });
         worker.setDaemon(true);
         worker.start();
@@ -84,18 +91,6 @@ public class VolunteerDirectionsController {
     }
 
 
-    static String startingPoint(Volunteer volunteer) {
-        String home = volunteer == null || volunteer.getHomeAddress() == null
-                ? "" : volunteer.getHomeAddress().trim();
-        if (home.matches("[\\d,\\s]+")) {
-            String[] zips = home.split("[,\\s]+");
-            return zips.length > 0 ? zips[0] : home;
-        }
-        return home;
-    }
-
-
-    
     @FXML
     private void btnArrivedClicked() {
         TaskAssignment task = VolunteerScreens.selectedTask();

@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
+import com.location.Coordinates;
+import com.location.MapTools;
 import com.model.AidRequest;
 import com.model.RecommendedRequest;
 import com.model.ReliefApplication;
@@ -20,6 +22,8 @@ public final class VolunteerRequests {
 
     /** Drive times already looked up, by request id. */
     private static final HashMap<UUID, Double> DRIVE_MINUTES = new HashMap<>();
+    /** Whose drive times are remembered (they depend on where the volunteer is). */
+    private static UUID timesFor;
 
     private VolunteerRequests() {
     }
@@ -40,14 +44,36 @@ public final class VolunteerRequests {
             return;
         }
 
+        synchronized (DRIVE_MINUTES) {
+            if (!volunteer.getUserId().equals(timesFor)) {
+                DRIVE_MINUTES.clear();
+                timesFor = volunteer.getUserId();
+            }
+        }
+
         Thread worker = new Thread(() -> {
+            // Drive time from the volunteer (their address or first service ZIP code)
+            // to each request. Times already looked up are reused.
             HashMap<UUID, Double> minutes = new HashMap<>();
-            try {
-                for (RecommendedRequest found : app.getRecommendedRequests()) {
-                    minutes.put(found.getRequest().getRequestId(), found.getDrivingMinutes());
+            Coordinates start = MapPlaces.of(volunteer);
+            for (AidRequest request : open) {
+                Double known;
+                synchronized (DRIVE_MINUTES) {
+                    known = DRIVE_MINUTES.get(request.getRequestId());
                 }
-            } catch (Exception exception) {
-                // The map service is unavailable; show the requests without drive times.
+                if (known != null) {
+                    minutes.put(request.getRequestId(), known);
+                    continue;
+                }
+                try {
+                    Coordinates end = MapPlaces.of(request.getStreetAddress());
+                    if (start != null && end != null) {
+                        minutes.put(request.getRequestId(),
+                                MapTools.getInstance().getDrivingTime(start, end) / 60.0);
+                    }
+                } catch (Exception exception) {
+                    // The map service is unavailable; show this request without a drive time.
+                }
             }
 
             ArrayList<RecommendedRequest> result = new ArrayList<>();
@@ -64,8 +90,10 @@ public final class VolunteerRequests {
                 return Double.compare(a.getDrivingMinutes(), b.getDrivingMinutes());
             });
 
-            Platform.runLater(() -> {
+            synchronized (DRIVE_MINUTES) {
                 DRIVE_MINUTES.putAll(minutes);
+            }
+            Platform.runLater(() -> {
                 done.accept(result);
             });
         });
@@ -83,6 +111,8 @@ public final class VolunteerRequests {
         if (request == null || request.getRequestId() == null) {
             return Double.MAX_VALUE;
         }
-        return DRIVE_MINUTES.getOrDefault(request.getRequestId(), Double.MAX_VALUE);
+        synchronized (DRIVE_MINUTES) {
+            return DRIVE_MINUTES.getOrDefault(request.getRequestId(), Double.MAX_VALUE);
+        }
     }
 }

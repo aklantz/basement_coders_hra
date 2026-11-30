@@ -54,11 +54,29 @@ public class MapTools {
      */
     public Coordinates getCoordinates(Address address)
             throws IOException, InterruptedException {
+        return search(address.toString(), "");
+    }
+
+    /**
+     * Finds the center of a US ZIP code. Used for volunteers, who save the
+     * ZIP codes they serve instead of a street address.
+     * @param zip a 5-digit ZIP code, such as "29401"
+     * @return Coordinates in latitude and longitude
+     * @throws IOException if the ZIP code can't be found
+     * @throws InterruptedException
+     */
+    public Coordinates getCoordinatesForZip(String zip)
+            throws IOException, InterruptedException {
+        return search(zip, "&layers=postalcode");
+    }
+
+    private Coordinates search(String text, String extraParameters)
+            throws IOException, InterruptedException {
 
         checkForApiKey();
 
         String encodedAddress = URLEncoder.encode(
-                address.toString(),
+                text,
                 StandardCharsets.UTF_8
         );
 
@@ -68,6 +86,7 @@ public class MapTools {
                         + "&text=" + encodedAddress
                         + "&boundary.country=USA"
                         + "&size=10"
+                        + extraParameters
         );
 
         HttpRequest request = HttpRequest.newBuilder(uri)
@@ -83,7 +102,7 @@ public class MapTools {
 
         if (response.statusCode() != 200) {
             throw new IOException(
-                    "Could not convert: " + address
+                    "Could not convert: " + text
                             + " (HTTP " + response.statusCode() + ")"
                             + "\n" + response.body()
             );
