@@ -31,7 +31,7 @@
 
                         <VBox styleClass="card">
                             <children>
-                                <Label styleClass="card-title" text="Food and water needed nearby" />
+                                <Label styleClass="card-title" fx:id="offerTitle" wrapText="true" />
                                 <Label styleClass="subtitle"
                                        text="This household is in your service area and matches your delivery skills. Please review before accepting." />
                             </children>
@@ -39,12 +39,11 @@
 
                         <VBox styleClass="card">
                             <children>
-                                <Label styleClass="card-title" text="Food · Water · Phone charger" />
-                                <Label styleClass="subtitle" text="3 people · 1 child · 1 adult 65+" />
-                                <Label styleClass="subtitle" text="ZIP 33607 · 12 min drive" />
-                                <Label styleClass="subtitle" text="Needed today · Non-emergency" />
-                                <Label styleClass="subtitle"
-                                       text="Power is out. Drinking water and ready-to-eat food are running low." />
+                                <Label fx:id="needsLabel" styleClass="card-title" wrapText="true" />
+                                <Label fx:id="householdLabel" styleClass="subtitle" wrapText="true" />
+                                <Label fx:id="zipLabel" styleClass="subtitle" wrapText="true" />
+                                <Label fx:id="urgencyLabel" styleClass="subtitle" wrapText="true" />
+                                <Label fx:id="situationLabel" styleClass="subtitle" wrapText="true" />
                             </children>
                         </VBox>
 

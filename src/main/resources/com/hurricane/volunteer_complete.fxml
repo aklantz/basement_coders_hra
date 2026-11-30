@@ -26,7 +26,7 @@
                 </HBox>
 
                 <Label styleClass="title" text="Mark task complete" />
-                <Label styleClass="subtitle" text="HT-261014-082 · Elena’s household" />
+                <Label fx:id="referenceLabel" styleClass="subtitle" wrapText="true" />
 
                 <VBox fx:id="errorBox" styleClass="error-box" managed="false" visible="false">
                     <children>
@@ -39,9 +39,9 @@
 
                 <Label styleClass="field-label" text="Delivery note" />
                 <TextArea fx:id="noteArea" prefRowCount="4" wrapText="true"
-                          promptText="Left supplies with Elena at the front gate." />
+                          promptText="Left supplies at the front gate." />
 
-                <Button styleClass="secondary-button" text="Add photo · optional" />
+                <Button fx:id="photoButton" styleClass="secondary-button" onAction="#btnAddPhotoClicked" text="Add photo · optional" />
                 <Label styleClass="hint" text="Avoid faces, house numbers and personal information in photos." />
 
                 <Button styleClass="primary-button" onAction="#btnSubmitClicked" text="Submit completion" />

@@ -19,13 +19,13 @@
             <children>
                 <HBox alignment="CENTER_LEFT">
                     <children>
-                        <Label styleClass="app-name" text="← Back" />
+                        <Button styleClass="back-button" onAction="#btnKeepClicked" text="← Back" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Label styleClass="hint" text="Volunteer" />
                     </children>
                 </HBox>
                 <Label styleClass="title" text="Task accepted" />
-                <Label styleClass="subtitle" text="HT-261014-082 · Elena’s household" />
+                <Label fx:id="referenceLabel" styleClass="subtitle" wrapText="true" />
                 <Label styleClass="tag" text="ACCEPTED · READY TO START" />
             </children>
         </VBox>
@@ -37,23 +37,24 @@
                 <Label styleClass="title" text="Can’t complete?" />
                 <Label styleClass="subtitle"
                        text="Let your coordinator know what happened. Only return this task if you can’t safely finish it." />
-                <Label styleClass="tag" text="HT-261014-082 · FOOD &amp; WATER" />
+                <Label fx:id="requestTag" styleClass="tag" />
 
                 <Label styleClass="field-label" text="Reason" />
                 <VBox styleClass="card">
                     <children>
-                        <Label styleClass="field-label" text="Safety concern" />
-                        <Button styleClass="link-button" text="Change reason" />
+                        <Label fx:id="reasonLabel" styleClass="field-label" text="Safety concern" />
+                        <Button styleClass="link-button" onAction="#btnChangeReasonClicked" text="Change reason" />
                     </children>
                 </VBox>
 
                 <Label styleClass="field-label" text="Note for coordinator" />
-                <TextArea prefRowCount="3" wrapText="true"
+                <TextArea fx:id="noteArea" prefRowCount="3" wrapText="true"
                           promptText="The road to the address is flooded. I can’t reach the household safely." />
 
                 <Label styleClass="hint"
                        text="The task will be returned for reassignment. Your coordinator will review your note." />
 
+                <Label fx:id="errorLabel" styleClass="error-title" wrapText="true" managed="false" visible="false" />
                 <Button styleClass="primary-button" onAction="#btnReturnClicked" text="Return to coordinator" />
                 <Button styleClass="secondary-button" onAction="#btnKeepClicked" text="Keep task" />
             </children>

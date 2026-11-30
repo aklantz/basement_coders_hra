@@ -36,28 +36,28 @@
 
                         <VBox styleClass="card">
                             <children>
-                                <Label styleClass="card-title" text="Marcus Johnson" />
-                                <Label styleClass="confirm-text" text="Approved volunteer" />
-                                <Label styleClass="hint" text="marcus.johnson@example.com" />
-                                <Label styleClass="hint" text="(813) 555-0168" />
+                                <Label fx:id="nameLabel" styleClass="card-title" wrapText="true" />
+                                <Label fx:id="statusLabel" styleClass="confirm-text" text="Approved volunteer" />
+                                <Label fx:id="emailLabel" styleClass="hint" wrapText="true" />
+                                <Label fx:id="phoneLabel" styleClass="hint" wrapText="true" />
                             </children>
                         </VBox>
 
                         <VBox styleClass="card">
                             <children>
                                 <Label styleClass="card-title" text="Skills &amp; supplies" />
-                                <Label styleClass="field-label" text="Food · Water · Transport · Supplies" />
+                                <Label fx:id="skillsLabel" styleClass="field-label" wrapText="true" />
                                 <Label styleClass="hint" text="Only offer help you can safely provide." />
-                                <Button styleClass="link-button" text="Edit skills" />
+                                <Button styleClass="link-button" onAction="#btnEditSkillsClicked" text="Edit skills" />
                             </children>
                         </VBox>
 
                         <VBox styleClass="card">
                             <children>
                                 <Label styleClass="card-title" text="Service ZIP codes" />
-                                <Label styleClass="field-label" text="33607, 33609" />
+                                <Label fx:id="zipLabel" styleClass="field-label" wrapText="true" />
                                 <Label styleClass="hint" text="Requests are matched to these areas." />
-                                <Button styleClass="link-button" text="Edit ZIP codes" />
+                                <Button styleClass="link-button" onAction="#btnEditZipClicked" text="Edit ZIP codes" />
                             </children>
                         </VBox>
 
@@ -67,14 +67,14 @@
                                     <children>
                                         <Label styleClass="section-title" text="Available now" />
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <ToggleButton styleClass="switch" selected="true" contentDisplay="GRAPHIC_ONLY">
+                                        <ToggleButton fx:id="availableToggle" styleClass="switch" selected="true" contentDisplay="GRAPHIC_ONLY" onAction="#availabilityChanged">
                                             <graphic>
                                                 <Circle radius="11.0" fill="WHITE" />
                                             </graphic>
                                         </ToggleButton>
                                     </children>
                                 </HBox>
-                                <Label styleClass="hint" text="Ready for requests in 33607 and 33609." />
+                                <Label fx:id="availabilityLabel" styleClass="hint" wrapText="true" />
                             </children>
                         </VBox>
 

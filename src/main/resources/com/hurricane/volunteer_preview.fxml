@@ -34,17 +34,16 @@
                                         </HBox>
 
                                         <Label styleClass="title" text="A neighbor needs help" />
-                                        <Label styleClass="subtitle" text="HT-261014-082 · Food &amp; water" />
-                                        <Label styleClass="tag" text="Matches your skill" />
+                                        <Label fx:id="referenceLabel" styleClass="subtitle" wrapText="true" />
+                                        <Label fx:id="matchLabel" styleClass="tag" text="Matches your skill" />
 
                                         <VBox styleClass="card">
                                             <children>
-                                                <Label styleClass="card-title" text="Food · Water · Phone charger" />
-                                                <Label styleClass="subtitle" text="3 people · 1 child · 1 adult 65+" />
-                                                <Label styleClass="subtitle" text="ZIP 33607 · 12 min drive" />
-                                                <Label styleClass="subtitle" text="Needed today · Non-emergency" />
-                                                <Label styleClass="subtitle"
-                                                       text="Power is out. Drinking water and ready-to-eat food are running low." />
+                                                <Label fx:id="needsLabel" styleClass="card-title" wrapText="true" />
+                                                <Label fx:id="householdLabel" styleClass="subtitle" wrapText="true" />
+                                                <Label fx:id="zipLabel" styleClass="subtitle" wrapText="true" />
+                                                <Label fx:id="urgencyLabel" styleClass="subtitle" wrapText="true" />
+                                                <Label fx:id="situationLabel" styleClass="subtitle" wrapText="true" />
                                             </children>
                                         </VBox>
 
@@ -78,8 +77,8 @@
 
                                         <VBox styleClass="card">
                                             <children>
-                                                <Label styleClass="card-title" text="Food &amp; water · HT-261014-082" />
-                                                <Label styleClass="subtitle" text="3 people · ZIP 33607 · 12 min drive" />
+                                                <Label fx:id="popupTitle" styleClass="card-title" wrapText="true" />
+                                                <Label fx:id="popupDetail" styleClass="subtitle" wrapText="true" />
                                                 <Label styleClass="subtitle"
                                                        text="After you accept, the full address and access notes will be shared with you." />
                                             </children>
@@ -108,6 +107,7 @@
                     <children>
                         <Label styleClass="title" text="Not the right fit?" />
                         <Label styleClass="subtitle" text="Tell us why so we can improve your matches." />
+                        <Label fx:id="reasonError" styleClass="error-title" managed="false" visible="false" text="Choose a reason." />
 
                         <VBox fx:id="reasonList" spacing="10.0" />
 

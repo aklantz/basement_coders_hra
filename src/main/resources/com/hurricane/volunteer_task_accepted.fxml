@@ -27,35 +27,34 @@
                         </HBox>
 
                         <Label styleClass="title" text="Task accepted" />
-                        <Label styleClass="subtitle" text="HT-261014-082 · Elena’s household" />
-                        <Label styleClass="tag" text="ACCEPTED · READY TO START" />
+                        <Label fx:id="referenceLabel" styleClass="subtitle" wrapText="true" />
+                        <Label fx:id="statusTag" styleClass="tag" text="ACCEPTED · READY TO START" />
 
                         <VBox styleClass="card">
                             <children>
                                 <SVGPath fill="TRANSPARENT" stroke="#0b7f79" strokeWidth="1.3"
                                          mouseTransparent="true"
                                          content="M 8 1 C 4 1 1 4 1 8 C 1 12 8 19 8 19 C 8 19 15 12 15 8 C 15 4 12 1 8 1 Z M 8 5.5 A 2.5 2.5 0 1 1 7.99 5.5 Z" />
-                                <Label styleClass="card-title" text="2418 N Willow Ave" />
-                                <Label styleClass="subtitle" text="Tampa, FL 33607" />
+                                <Label fx:id="streetLabel" styleClass="card-title" wrapText="true" />
+                                <Label fx:id="cityLabel" styleClass="subtitle" wrapText="true" />
                                 <Label styleClass="card-title" text="Access notes" />
-                                <Label styleClass="subtitle"
-                                       text="Meet at the front gate. Call before arriving. Do not enter the house. One older adult uses a cane." />
+                                <Label fx:id="accessLabel" styleClass="subtitle" wrapText="true" />
                             </children>
                         </VBox>
 
                         <VBox styleClass="card">
                             <children>
-                                <Label styleClass="card-title" text="Elena Morales" />
-                                <Label styleClass="subtitle" text="(813) 555-0142 · SMS · 8 AM–8 PM EDT" />
-                                <Label styleClass="hint" text="Text before calling · No voicemail" />
+                                <Label fx:id="residentLabel" styleClass="card-title" wrapText="true" />
+                                <Label fx:id="contactLabel" styleClass="subtitle" wrapText="true" />
+                                <Label fx:id="shelterLabel" styleClass="hint" wrapText="true" />
                             </children>
                         </VBox>
 
-                        <Label styleClass="hint"
-                               text="Deliver: water, ready-to-eat food and a portable phone charger." />
+                        <Label fx:id="deliverLabel" styleClass="hint" wrapText="true" />
 
                         <Button styleClass="primary-button" onAction="#btnDirectionsClicked" text="Directions" />
-                        <Button styleClass="secondary-button" onAction="#btnStartClicked" text="Start" />
+                        <Button fx:id="startButton" styleClass="secondary-button" onAction="#btnStartClicked" text="Start" />
+                        <Button styleClass="link-button" onAction="#btnCantCompleteClicked" text="Can’t complete this task?" />
                     </children>
                 </VBox>
             </content>

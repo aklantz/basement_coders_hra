@@ -24,24 +24,18 @@
                     </children>
                 </HBox>
 
-                <Label styleClass="title" text="Directions to Elena" />
-                <Label styleClass="subtitle" text="HT-261014-082 · Delivery in progress" />
+                <Label fx:id="titleLabel" styleClass="title" wrapText="true" text="Directions" />
+                <Label fx:id="referenceLabel" styleClass="subtitle" wrapText="true" />
 
                 <VBox styleClass="card">
                     <children>
-                        <Label styleClass="tag" text="DRIVING · TASK STARTED" />
-                        <Label styleClass="big-text" text="12 min drive" />
-                        <Label styleClass="subtitle" text="2418 N Willow Ave&#10;Tampa, FL 33607" />
+                        <Label fx:id="statusTag" styleClass="tag" text="DRIVING · TASK STARTED" />
+                        <Label fx:id="timeLabel" styleClass="big-text" text="Finding route…" />
+                        <Label fx:id="addressLabel" styleClass="subtitle" wrapText="true" />
                     </children>
                 </VBox>
 
-                <VBox styleClass="card">
-                    <children>
-                        <Label styleClass="step-text" text="1   Head east toward N Willow Ave · 0.7 mi" />
-                        <Label styleClass="step-text" text="2   Turn right onto N Willow Ave · 1.2 mi" />
-                        <Label styleClass="step-text" text="3   Stop at 2418 · Meet at the front gate" />
-                    </children>
-                </VBox>
+                <VBox fx:id="stepsBox" styleClass="card" />
 
                 <Label styleClass="hint"
                        text="Call before arriving. Do not enter the house. Follow road closures and never drive through floodwater." />

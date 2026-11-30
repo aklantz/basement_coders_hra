@@ -42,46 +42,10 @@
                             </children>
                         </HBox>
 
-                        <VBox fx:id="activeList" spacing="14.0">
-                            <children>
-                                <VBox styleClass="card">
-                                    <children>
-                                        <Label styleClass="tag" text="ACCEPTED" />
-                                        <Label styleClass="card-title" text="Food &amp; water" />
-                                        <Label styleClass="subtitle" text="Elena’s household · 3 people" />
-                                        <Label styleClass="hint" text="HT-261014-082 · ZIP 33607" />
-                                        <Label styleClass="hint" text="Needed today · 12 min drive" />
-                                        <Button styleClass="primary-button" onAction="#btnViewTaskClicked" text="View task" />
-                                    </children>
-                                </VBox>
+                        <!-- Task cards are added by VolunteerTasksController -->
+                        <VBox fx:id="activeList" spacing="14.0" />
 
-                                <VBox styleClass="card">
-                                    <children>
-                                        <Label styleClass="card-title" text="Waiting for confirmation?" />
-                                        <Label styleClass="subtitle"
-                                               text="A submitted delivery stays active until the resident or coordinator confirms it." />
-                                    </children>
-                                </VBox>
-                            </children>
-                        </VBox>
-
-                        <VBox fx:id="completedList" spacing="14.0" managed="false" visible="false">
-                            <children>
-                                <VBox styleClass="card">
-                                    <children>
-                                        <Label styleClass="tag" text="COMPLETED" />
-                                        <Label styleClass="card-title" text="Supplies delivery" />
-                                        <Label styleClass="subtitle" text="Jordan’s household · ZIP 33609" />
-                                        <Label styleClass="hint" text="HT-261013-064" />
-                                        <Label styleClass="hint" text="Completed Oct 13 · 3:40 PM" />
-                                        <Label styleClass="confirm-text" text="Receipt confirmed by resident" />
-                                        <Button styleClass="secondary-button" text="View completed task" />
-                                    </children>
-                                </VBox>
-
-                                <Label styleClass="hint" text="Thank you for showing up for your neighbors." />
-                            </children>
-                        </VBox>
+                        <VBox fx:id="completedList" spacing="14.0" managed="false" visible="false" />
 
                         <!-- Empty state -->
                         <VBox fx:id="emptyList" styleClass="card" alignment="CENTER" managed="false" visible="false">
