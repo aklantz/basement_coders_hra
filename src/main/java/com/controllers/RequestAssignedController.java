@@ -39,9 +39,8 @@ public class RequestAssignedController {
     }
 
     @FXML
-    private void viewArrivalUpdate() {
-        // Connect to the arrival update screen when it is implemented.
-        showMessage("Arrival update", "Arrival updates are not connected yet.");
+    private void viewArrivalUpdate() throws IOException {
+        App.setRoot("request_in_progress");
     }
 
     @FXML
