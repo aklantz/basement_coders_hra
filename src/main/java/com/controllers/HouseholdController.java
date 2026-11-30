@@ -35,8 +35,8 @@ public class HouseholdController {
         App.setRoot("add_household_member");
     }
 
-    @FXML private void safetyCheckIn() {
-        showMessage("Safety check-in", "The safety check-in form is not available yet.");
+    @FXML private void safetyCheckIn() throws IOException {
+        App.setRoot("safety_check_in");
     }
 
     private void showMessage(String title, String message) {
