@@ -24,6 +24,8 @@
                             <ToggleButton fx:id="petsFilter" styleClass="tag" text="Dogs allowed" selected="false" onAction="#updateFilters" style="-fx-cursor: hand;" />
                             <ToggleButton fx:id="medicalFilter" styleClass="tag" text="Medical staff" selected="false" onAction="#updateFilters" style="-fx-cursor: hand;" />
                         </FlowPane>
+                        <StackPane fx:id="mapContainer" minHeight="240" prefHeight="240" maxHeight="240"
+                                   style="-fx-background-color: #E7EEF2; -fx-background-radius: 10;" />
                         <Label fx:id="countLabel" styleClass="hint" text="Shelters" />
                         <VBox fx:id="shelterList" spacing="18" />
                     </VBox>

@@ -14,6 +14,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 /** Displays shelters in the hurricane's affected ZIP codes. */
@@ -24,6 +25,7 @@ public class ShelterListController {
     @FXML private Label countLabel;
     @FXML private Label locationLabel;
     @FXML private VBox shelterList;
+    @FXML private StackPane mapContainer;
 
     private static UUID selectedShelterId;
 
@@ -38,6 +40,8 @@ public class ShelterListController {
 
     @FXML private void initialize() {
         User user = ReliefApplication.getInstance().getCurrentUser();
+        // Interactive map of the shelters (drag, zoom, click a pin)
+        ShelterMap.installIn(mapContainer, user, 11);
         locationLabel.setText(user == null || user.getHomeAddress() == null
                 ? "Location not set" : user.getHomeAddress());
         locationLabel.setWrapText(true);

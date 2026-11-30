@@ -75,6 +75,28 @@ public class HurricaneDirectory {
     }
 
     /**
+     * @return the storm's latitude
+     */
+    public Double getLatitude() {
+        return number(DataLoader.getHurricaneText("latitude"));
+    }
+
+    /**
+     * @return the storm's longitude
+     */
+    public Double getLongitude() {
+        return number(DataLoader.getHurricaneText("longitude"));
+    }
+
+    private static Double number(String text) {
+        try {
+            return text == null || text.isEmpty() ? null : Double.valueOf(text);
+        } catch (NumberFormatException exception) {
+            return null;
+        }
+    }
+
+    /**
      * Checks whether a ZIP code is inside the warning area
      *
      * @param zipCode the ZIP code

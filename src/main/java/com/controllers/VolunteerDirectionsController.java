@@ -64,6 +64,7 @@ public class VolunteerDirectionsController {
     private void showRoute(ArrayList<String> steps, double minutes) {
         stepsBox.getChildren().clear();
         String drive = RequestInfo.drive(minutes);
+        timeLabel.setWrapText(true);
         timeLabel.setText(drive.isEmpty() ? "Drive time unavailable" : drive);
         if (steps == null || steps.isEmpty()) {
             addStep("Directions are unavailable right now. Check your network connection and "

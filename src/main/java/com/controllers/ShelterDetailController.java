@@ -67,8 +67,9 @@ public class ShelterDetailController {
     private void directions() throws IOException {
         App.setRoot("shelter_directions");
     }
-    @FXML private void checkIn() {
-        notice("Check in", "Resident check-in is not yet available. Confirm your arrival with shelter staff.");
+    @FXML private void checkIn() throws IOException {
+        ShelterCheckInController.setReturnScreen("shelter_detail");
+        App.setRoot("shelter_check_in");
     }
     private void notice(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

@@ -30,3 +30,5 @@
 hs_err_pid*
 replay_pid*
 
+# Build output (VS Code and Maven recreate it; tracking it caused stale screens)
+target/

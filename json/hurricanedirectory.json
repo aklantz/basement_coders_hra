@@ -2,6 +2,8 @@
   "name": "Maya",
   "movement": "NNE at 12 mph",
   "updatedAt": "2026-11-30T10:00:00",
+  "latitude": 32.68,
+  "longitude": -79.8,
   "category": "CATEGORY_4",
   "windSpeed": 140,
   "affectedAreas": [

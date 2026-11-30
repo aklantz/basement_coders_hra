@@ -11,7 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
-/** Prepares a resident arrival summary for verification by shelter staff. */
+/** R31 Shelter check-in: the resident checks household members in when they arrive. */
 public class ShelterCheckInController {
     @FXML private Label subtitleLabel, capacityLabel, summaryLabel, messageLabel;
     @FXML private VBox membersBox;
@@ -51,11 +51,16 @@ public class ShelterCheckInController {
         CheckBox choice = new CheckBox(member.getName());
         choice.setWrapText(true);
         choice.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #142D45;");
-        choice.setSelected(true);
+        // Members already checked in here can't be checked in again
+        Shelter housedAt = ReliefApplication.getInstance().findShelterHousing(member.getName(), member.isPet());
+        boolean alreadyHere = housedAt != null;
+        choice.setSelected(!alreadyHere);
+        choice.setDisable(alreadyHere);
         String detail = member.isPet() ? "Pet · " + member.getPetType()
                 : member.getAge() > 0 ? "Age " + member.getAge() : "Age not recorded";
         if (member.getMedicalNote() != null && !member.getMedicalNote().isBlank())
             detail += " · " + member.getMedicalNote();
+        if (alreadyHere) detail = "Checked in at " + housedAt.getName() + " · " + detail;
         Label description = new Label(detail);
         description.getStyleClass().add("subtitle");
         description.setWrapText(true);
@@ -80,7 +85,7 @@ public class ShelterCheckInController {
         capacityLabel.setText(shelter.getName().toUpperCase(java.util.Locale.ROOT) + " · " + shelter.getRemainingCapacity() + " SPACES AVAILABLE");
         summaryLabel.setText("Arriving together: " + people + (people == 1 ? " person" : " people") + " and " + pets + (pets == 1 ? " pet" : " pets"));
         String error = "";
-        if (selections.isEmpty()) error = "No household members recorded. Add members in Account first.";
+        if (selections.isEmpty()) error = "No household members recorded. Add members in Account → Manage your household first.";
         else if (shelter.getStatus() != ShelterStatus.OPEN) error = "Shelter is not currently open for arrivals.";
         else if (people == 0) error = "Select at least one person.";
         else if (people > shelter.getRemainingCapacity()) error = "Not enough reported spaces for this group.";
@@ -97,16 +102,23 @@ public class ShelterCheckInController {
         confirmButton.setDisable(!error.isEmpty());
     }
 
-    @FXML private void confirm() {
+    @FXML private void confirm() throws IOException {
         refresh();
         if (confirmButton.isDisabled()) return;
+        ArrayList<String> people = selected(false), pets = selected(true);
+        if (!ReliefApplication.getInstance().checkInMyHouseholdToShelter(shelter.getResourceId(), people, pets)) {
+            messageLabel.setText("Check-in could not be saved. The shelter may be full, or someone is already checked in.");
+            confirmButton.setDisable(true);
+            return;
+        }
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Arrival summary");
-        alert.setHeaderText("Show this summary to shelter staff");
-        alert.setContentText(shelter.getName() + "\nPeople: " + String.join(", ", selected(false))
-                + "\nPets: " + (selected(true).isEmpty() ? "None" : String.join(", ", selected(true)))
-                + "\n\nNot checked in yet. Staff must verify arrival and register occupants.");
+        alert.setTitle("Checked in");
+        alert.setHeaderText("You’re checked in at " + shelter.getName());
+        alert.setContentText("People: " + String.join(", ", people)
+                + "\nPets: " + (pets.isEmpty() ? "None" : String.join(", ", pets))
+                + "\n\nShow this to shelter staff so they can verify your arrival.");
         alert.showAndWait();
+        App.setRoot(returnScreen);
     }
 
     @FXML private void back() throws IOException { App.setRoot(returnScreen); }

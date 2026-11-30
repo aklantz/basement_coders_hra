@@ -347,6 +347,57 @@ public class ReliefApplication {
 	}
 
 	/**
+	 * Checks members of the logged-in user's household into a shelter when they
+	 * arrive. Only people count toward the shelter's occupancy; pets are recorded
+	 * separately. Shelter staff still verify the arrival in person.
+	 *
+	 * @param shelterId the shelter they arrived at
+	 * @param people the names of the people arriving
+	 * @param pets the names of the pets arriving
+	 * @return true if they were checked in and saved, false if nobody is logged in,
+	 *         the shelter is closed or full, or someone is already checked in there
+	 */
+	public boolean checkInMyHouseholdToShelter(UUID shelterId, ArrayList<String> people,
+			ArrayList<String> pets) {
+		if (!isLoggedIn() || shelterId == null || people == null || people.isEmpty()) {
+			return false;
+		}
+		// Nobody can be checked in at two shelters at once
+		for (String person : people) {
+			if (findShelterHousing(person, false) != null) {
+				return false;
+			}
+		}
+		for (Shelter shelter : shelterDirectory.getShelters()) {
+			if (shelter != null && shelterId.equals(shelter.getResourceId())) {
+				return shelter.checkIn(people, pets) && shelterDirectory.save();
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Finds the shelter a person or pet is checked in at.
+	 *
+	 * @param name the person's or pet's name
+	 * @param pet true to look for a pet (pets are saved like "Buddy (dog)")
+	 * @return the shelter, or null if they aren't checked in anywhere
+	 */
+	public Shelter findShelterHousing(String name, boolean pet) {
+		for (Shelter shelter : shelterDirectory.getShelters()) {
+			if (shelter == null) {
+				continue;
+			}
+			for (String entry : pet ? shelter.getPets() : shelter.getOccupants()) {
+				if (entry.equals(name) || (pet && entry.startsWith(name + " ("))) {
+					return shelter;
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Creates a household for the logged-in user and saves it.
 	 *
 	 * @param householdName the name of the household

@@ -74,11 +74,11 @@ public class HouseholdController {
             card.getChildren().add(note);
         }
 
+        // Only show a status once someone has actually checked in as safe or needing help
         SafetyStatus status = household.getSafetyStatus(member.getName());
-        if (status != null && household.getLastCheckIn(member.getName()) != null) {
-            Label checkIn = new Label("Last check-in: " + statusText(status) + " · "
-                    + ResidentScreens.when(household.getLastCheckIn(member.getName())));
-            checkIn.getStyleClass().add("hint");
+        if (status == SafetyStatus.SAFE || status == SafetyStatus.IN_NEED) {
+            Label checkIn = new Label("Last check-in: " + statusText(status));
+            checkIn.getStyleClass().add(status == SafetyStatus.SAFE ? "confirm-text" : "error-title");
             checkIn.setWrapText(true);
             card.getChildren().add(checkIn);
         }

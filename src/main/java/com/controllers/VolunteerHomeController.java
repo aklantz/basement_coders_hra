@@ -119,8 +119,10 @@ public class VolunteerHomeController {
     }
 
     private void showAvailability(Volunteer volunteer) {
-        String zips = volunteer.getHomeAddress() == null || volunteer.getHomeAddress().trim().isEmpty()
-                ? "your area" : volunteer.getHomeAddress().trim();
+        String zips = serviceZips(volunteer);
+        if (zips.isEmpty()) {
+            zips = "your area";
+        }
         availabilityLabel.setText(volunteer.isAvailable()
                 ? "Ready for requests in " + zips + "."
                 : "Paused. You won’t get new requests until you turn this back on.");
@@ -151,6 +153,23 @@ public class VolunteerHomeController {
 
     private void show(VBox box, boolean visible) {
         VolunteerScreens.show(box, visible);
+    }
+
+    /**
+     * The volunteer's service ZIP codes, such as "29401, 29403". Volunteers who
+     * saved a full street address show just the ZIP code from it.
+     */
+    static String serviceZips(Volunteer volunteer) {
+        String home = volunteer.getHomeAddress() == null ? "" : volunteer.getHomeAddress().trim();
+        if (home.isEmpty() || home.matches("[\\d,\\s]+")) {
+            return home;
+        }
+        java.util.regex.Matcher zip = java.util.regex.Pattern.compile("\\b\\d{5}\\b").matcher(home);
+        String last = "";
+        while (zip.find()) {
+            last = zip.group();
+        }
+        return last;
     }
 
     static String greeting() {

@@ -170,20 +170,7 @@
                                                    -fx-border-radius: 10px;">
 
                                             <children>
-                                                <Group>
-                                                <Rectangle width="320" height="160" arcWidth="14" arcHeight="14" fill="#DCECF1" />
-                                                <SVGPath content="M 0 0 L 320 0 L 320 155 L 284 146 L 255 129 L 237 105 L 220 83 L 198 68 L 180 38 L 156 18 L 0 18 Z" fill="#F0F2E7" stroke="#CFDDE0" strokeWidth="0.8" />
-                                                <SVGPath content="M 55 19 V 158 M 110 19 V 158 M 165 19 V 158 M 220 19 V 158 M 275 19 V 158 M 0 67 H 320 M 0 115 H 320" fill="TRANSPARENT" stroke="#C5DADF" strokeWidth="0.6" />
-                                                <SVGPath content="M 103 108 L 157 24 L 244 24 Z" fill="#E8CF92" opacity="0.7" stroke="#B79B58" />
-                                                <SVGPath content="M 103 108 L 202 25" fill="TRANSPARENT" stroke="#465A69" strokeWidth="1.5" style="-fx-stroke-dash-array: 5 4;" />
-                                                <Ellipse centerX="103" centerY="108" radiusX="10" radiusY="7" fill="WHITE" stroke="#B83232" strokeWidth="3" />
-                                                <Circle centerX="219" centerY="72" radius="3" fill="#087F7A" />
-                                                <Text fx:id="mapCityText" x="228" y="76" text="Tampa" fill="#14304A" style="-fx-font-size: 10px;" />
-                                                <Text fx:id="mapStormText" x="121" y="113" text="MAYA · CAT 2" fill="#14304A" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
-                                                <Text x="151" y="16" text="24h forecast" fill="#14304A" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
-                                                <Rectangle x="10" y="140" width="81" height="15" arcWidth="6" arcHeight="6" fill="WHITE" />
-                                                <Text x="16" y="151" text="MAP  ━  25 mi" fill="#536879" style="-fx-font-size: 9px;" />
-                                                </Group>
+                                                
                                             </children>
                                         </StackPane>
 

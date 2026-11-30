@@ -15,7 +15,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import javafx.scene.text.Text;
 
 /**
  * Controls the resident home screen, navigation,
@@ -45,8 +44,6 @@ public class UserHomeController {
     @FXML private Label windLabel;
     @FXML private Label movementLabel;
     @FXML private Label updatedLabel;
-    @FXML private Text mapCityText;
-    @FXML private Text mapStormText;
     @FXML private Button viewRequestsButton;
 
     @FXML
@@ -72,7 +69,10 @@ public class UserHomeController {
         User user = ReliefApplication.getInstance().getCurrentUser();
         locationLabel.setText(ResidentScreens.cityOf(user));
         StormInfo.fill(user, warningTitle, warningText, stormNameLabel, categoryLabel,
-                windLabel, movementLabel, updatedLabel, mapCityText, mapStormText);
+                windLabel, movementLabel, updatedLabel, null, null);
+
+        // Interactive map: shelters, your location and the storm
+        ShelterMap.installIn(mapContainer, user, 10);
         viewRequestsButton.setText("View my requests · " + activeRequests(user) + " active");
 
         // Keep each row's arrow aligned to the button's right edge.

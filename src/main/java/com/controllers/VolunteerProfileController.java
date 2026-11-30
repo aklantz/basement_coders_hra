@@ -58,8 +58,8 @@ public class VolunteerProfileController {
     }
 
     private String zips() {
-        String zips = volunteer.getHomeAddress();
-        return zips == null || zips.trim().isEmpty() ? "No ZIP codes added" : zips.trim();
+        String zips = VolunteerHomeController.serviceZips(volunteer);
+        return zips.isEmpty() ? "No ZIP codes added" : zips;
     }
 
     @FXML
@@ -108,7 +108,7 @@ public class VolunteerProfileController {
 
     @FXML
     private void btnEditZipClicked() {
-        TextInputDialog dialog = new TextInputDialog(volunteer.getHomeAddress());
+        TextInputDialog dialog = new TextInputDialog(VolunteerHomeController.serviceZips(volunteer));
         dialog.setTitle("Edit ZIP codes");
         dialog.setHeaderText("Which ZIP codes can you serve?");
         dialog.setContentText("ZIP codes (separate with commas):");
