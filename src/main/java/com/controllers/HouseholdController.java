@@ -31,8 +31,8 @@ public class HouseholdController {
         showMessage("Edit " + member.getText(), "Member editing will be available with the household form.");
     }
 
-    @FXML private void addMember() {
-        showMessage("Add member", "The household member form is not available yet.");
+    @FXML private void addMember() throws IOException {
+        App.setRoot("add_household_member");
     }
 
     @FXML private void safetyCheckIn() {
