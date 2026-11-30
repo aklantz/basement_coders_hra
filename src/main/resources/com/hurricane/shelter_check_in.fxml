@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterCheckInController" stylesheets="@styles.css" fitToWidth="true" hbarPolicy="NEVER" prefWidth="390" prefHeight="800">
+ <content><StackPane alignment="TOP_CENTER"><VBox styleClass="screen" maxWidth="390" spacing="18" minHeight="-Infinity">
+  <HBox alignment="CENTER_LEFT"><Button text="← Back" styleClass="back-button" onAction="#back"/><Region HBox.hgrow="ALWAYS"/><Label text="Household" styleClass="hint"/></HBox>
+  <Label text="Who’s arriving?" styleClass="title" wrapText="true"/>
+  <Label fx:id="subtitleLabel" text="Select members checking in at the shelter." styleClass="subtitle" wrapText="true"/>
+  <Label fx:id="capacityLabel" text="SHELTER · SPACES AVAILABLE" styleClass="tag" wrapText="true"/>
+  <VBox fx:id="membersBox" spacing="12"/>
+  <Label fx:id="summaryLabel" text="Arriving together: 0 people and 0 pets" styleClass="card-title" wrapText="true"/>
+  <Label text="Confirm when you reach the shelter. Staff will verify your arrival and available space." styleClass="subtitle" wrapText="true"/>
+  <Label fx:id="messageLabel" styleClass="hint" wrapText="true"/>
+  <Button fx:id="confirmButton" text="Confirm" styleClass="primary-button" onAction="#confirm" maxWidth="Infinity" disable="true"/>
+ </VBox></StackPane></content>
+</ScrollPane>

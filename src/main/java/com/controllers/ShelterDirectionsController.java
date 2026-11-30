@@ -128,8 +128,10 @@ public class ShelterDirectionsController {
         }
     }
 
-    @FXML private void checkIn() {
-        new Alert(Alert.AlertType.INFORMATION, "Resident check-in is not yet available. Confirm arrival with shelter staff.").showAndWait();
+    @FXML
+    private void checkIn() throws IOException {
+        ShelterCheckInController.setReturnScreen("shelter_directions");
+        App.setRoot("shelter_check_in");
     }
 
     @FXML private void back() throws IOException {
