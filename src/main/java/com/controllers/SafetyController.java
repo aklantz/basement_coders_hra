@@ -230,4 +230,9 @@ public class SafetyController {
             event.consume();
         }
     }
+
+    @FXML
+    private void openShelters() throws IOException {
+        App.setRoot("shelter_list");
+    }
 }
