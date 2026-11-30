@@ -98,12 +98,15 @@ public class ShelterListController {
 
     private void viewShelter(Shelter shelter) {
         selectedShelterId = shelter.getResourceId();
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Shelter details");
-        alert.setHeaderText(shelter.getName());
-        alert.setContentText("Shelter details will be available when R29 is implemented.");
-        alert.showAndWait();
+
+        try {
+            App.setRoot("shelter_detail");
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Unable to open shelter details.");
+            alert.showAndWait();
     }
+}
 
     @FXML private void openHome() throws IOException { App.setRoot("user_home"); }
     @FXML private void openRequests() throws IOException { App.setRoot("my_requests"); }
