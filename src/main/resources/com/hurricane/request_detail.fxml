@@ -3,6 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.SVGPath?>
 
 <StackPane fx:id="detailRoot"
            xmlns="http://javafx.com/javafx/13"
@@ -34,47 +35,41 @@
 
                             <!-- Shared header -->
                             <HBox alignment="CENTER_LEFT">
-                                <Hyperlink text="‹  Back"
+                                <Hyperlink text="←  Back"
                                            onAction="#back"
-                                           style="-fx-text-fill: #008681;" />
+                                           style="-fx-text-fill: #008681; -fx-font-size: 14px; -fx-border-color: transparent;" />
 
                                 <Region HBox.hgrow="ALWAYS" />
 
                                 <Label fx:id="locationLabel"
                                        wrapText="true"
                                        minHeight="-Infinity"
-                                       maxWidth="160"
-                                       style="-fx-font-size: 11px;
-                                              -fx-text-fill: #587083;" />
+                                       maxWidth="170"
+                                       style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
                             </HBox>
 
-                            <Label fx:id="pageTitle"
-                                   text="Request received"
-                                   wrapText="true"
-                                   minHeight="-Infinity"
-                                   maxWidth="Infinity"
-                                   style="-fx-font-size: 27px;
-                                          -fx-font-weight: bold;
-                                          -fx-text-fill: #142D45;" />
+                            <VBox spacing="4">
+                                <Label fx:id="pageTitle"
+                                       text="Request received"
+                                       wrapText="true"
+                                       minHeight="-Infinity"
+                                       maxWidth="Infinity"
+                                       style="-fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
 
-                            <Label fx:id="referenceLabel"
-                                   text="Choose a request in My requests."
-                                   wrapText="true"
-                                   minHeight="-Infinity"
-                                   maxWidth="Infinity"
-                                   style="-fx-font-size: 12px;
-                                          -fx-text-fill: #587083;" />
+                                <Label fx:id="referenceLabel"
+                                       text="Choose a request in My requests."
+                                       wrapText="true"
+                                       minHeight="-Infinity"
+                                       maxWidth="Infinity"
+                                       style="-fx-font-size: 14px; -fx-text-fill: #587083;" />
+                            </VBox>
 
-                            <Label fx:id="statusLabel"
-                                   text="AWAITING REVIEW"
-                                   wrapText="true"
-                                   minHeight="-Infinity"
-                                   style="-fx-font-size: 11px;
-                                          -fx-font-weight: bold;
-                                          -fx-text-fill: #94600D;
-                                          -fx-background-color: #FFF3DC;
-                                          -fx-padding: 6px 10px;
-                                          -fx-background-radius: 12px;" />
+                            <HBox>
+                                <Label fx:id="statusLabel"
+                                       text="AWAITING REVIEW"
+                                       minHeight="-Infinity"
+                                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94600D; -fx-background-color: #FFF3DC; -fx-padding: 5px 10px; -fx-background-radius: 6px;" />
+                            </HBox>
 
                             <Label fx:id="messageLabel"
                                    visible="false"
@@ -82,166 +77,101 @@
                                    wrapText="true"
                                    minHeight="-Infinity"
                                    maxWidth="Infinity"
-                                   style="-fx-font-size: 13px;
-                                          -fx-text-fill: #B52E37;" />
+                                   style="-fx-font-size: 13px; -fx-text-fill: #B52E37;" />
 
                             <!-- SCREEN 13: REQUEST DETAIL -->
                             <VBox fx:id="detailPage"
                                   spacing="18"
                                   minHeight="-Infinity">
 
-                                <Button fx:id="editRequestButton"
-                                        text="Edit request"
-                                        onAction="#beginEdit"
-                                        maxWidth="Infinity"
-                                        style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-color: #D8E3EB; -fx-border-radius: 8px; -fx-text-fill: #008681; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 13px; -fx-min-height: 48px; -fx-cursor: hand;" />
+                                <Label fx:id="submittedLabel"
+                                       wrapText="true"
+                                       minHeight="-Infinity"
+                                       style="-fx-font-size: 13px; -fx-text-fill: #587083;" />
 
-                                <!-- Progress -->
-                                <VBox spacing="10"
-                                      minHeight="-Infinity"
-                                      style="-fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: #D8E3EB; -fx-border-radius: 12px; -fx-padding: 16px;">
+                                <!-- Progress steps (filled in by the controller) -->
+                                <VBox fx:id="stepsBox" spacing="0" minHeight="-Infinity" />
 
-                                    <Label text="Request progress"
-                                           wrapText="true"
-                                           minHeight="-Infinity"
-                                           style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
-
-                                    <Label fx:id="progressLabel"
-                                           text="Progress will appear here."
-                                           wrapText="true"
-                                           minHeight="-Infinity"
-                                           maxWidth="Infinity"
-                                           style="-fx-font-size: 13px; -fx-text-fill: #587083;" />
-                                </VBox>
+                                <Label fx:id="progressLabel" visible="false" managed="false" />
 
                                 <!-- Status information -->
                                 <VBox spacing="6"
                                       minHeight="-Infinity"
-                                      style="-fx-background-color: #E4F3F0; -fx-padding: 14px; -fx-background-radius: 9px;">
+                                      style="-fx-background-color: #E4F3F0; -fx-padding: 14px; -fx-background-radius: 9px; -fx-border-color: #BFE1DA; -fx-border-radius: 9px;">
 
                                     <Label fx:id="updateTitle"
-                                           text="No coordinator assigned yet"
+                                           text="Your request is waiting for review"
                                            wrapText="true"
                                            minHeight="-Infinity"
-                                           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #008681;" />
+                                           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #00706B;" />
 
                                     <Label fx:id="updateLabel"
-                                           text="Updates appear here. Review times and assistance are not guaranteed."
                                            wrapText="true"
                                            minHeight="-Infinity"
                                            maxWidth="Infinity"
                                            style="-fx-font-size: 12px; -fx-text-fill: #142D45;" />
                                 </VBox>
 
-                                <!-- Needs -->
-                                <VBox spacing="10"
-                                      minHeight="-Infinity"
-                                      style="-fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: #D8E3EB; -fx-border-radius: 12px; -fx-padding: 16px;">
+                                <Label text="Request essentials"
+                                       style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
 
-                                    <HBox alignment="CENTER_LEFT">
-                                        <Label text="Needs &amp; urgency"
-                                               wrapText="true"
-                                               minHeight="-Infinity"
-                                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
+                                <VBox spacing="6" minHeight="-Infinity" style="-fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: #D8E3EB; -fx-border-radius: 12px; -fx-padding: 16px;">
+                                    <Label text="Needs &amp; urgency" style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
+                                    <Label fx:id="needsLabel" wrapText="true" minHeight="-Infinity" maxWidth="Infinity"
+                                           style="-fx-font-size: 14px; -fx-text-fill: #142D45;" />
+                                    <Region minHeight="6" />
+                                    <Label text="Household &amp; access" style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
+                                    <Label fx:id="householdLabel" wrapText="true" minHeight="-Infinity" maxWidth="Infinity"
+                                           style="-fx-font-size: 14px; -fx-text-fill: #142D45;" />
+                                    <Region minHeight="6" />
+                                    <Label text="Description" style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
+                                    <Label fx:id="descriptionLabel" wrapText="true" minHeight="-Infinity" maxWidth="Infinity"
+                                           style="-fx-font-size: 14px; -fx-text-fill: #142D45;" />
+                                </VBox>
 
-                                        <Region HBox.hgrow="ALWAYS" />
+                                <VBox spacing="6" minHeight="-Infinity" style="-fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: #D8E3EB; -fx-border-radius: 12px; -fx-padding: 16px;">
+                                    <Label text="Location &amp; handoff" style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
+                                    <Label fx:id="handoffLabel" wrapText="true" minHeight="-Infinity" maxWidth="Infinity"
+                                           style="-fx-font-size: 14px; -fx-text-fill: #142D45;" />
+                                    <Region minHeight="6" />
+                                    <Label text="Safe contact" style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
+                                    <Label fx:id="contactLabel" wrapText="true" minHeight="-Infinity" maxWidth="Infinity"
+                                           style="-fx-font-size: 14px; -fx-text-fill: #142D45;" />
+                                    <Region minHeight="6" />
+                                    <Label text="Attachments" style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
+                                    <Label fx:id="attachmentsLabel" wrapText="true" minHeight="-Infinity" maxWidth="Infinity"
+                                           style="-fx-font-size: 14px; -fx-text-fill: #142D45;" />
+                                </VBox>
 
-                                        <Hyperlink text="Edit"
-                                                   onAction="#editNeeds"
-                                                   style="-fx-text-fill: #008681; -fx-font-size: 12px;" />
-                                    </HBox>
+                                <Label fx:id="originalNoteLabel" visible="false" managed="false" />
 
-                                    <Label fx:id="needsLabel"
+                                <VBox spacing="8" minHeight="-Infinity">
+                                    <Label text="Latest update"
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
+                                    <Label fx:id="latestLabel"
                                            wrapText="true"
                                            minHeight="-Infinity"
                                            maxWidth="Infinity"
                                            style="-fx-font-size: 13px; -fx-text-fill: #587083;" />
                                 </VBox>
 
-                                <!-- Household -->
-                                <VBox spacing="10"
-                                      minHeight="-Infinity"
-                                      style="-fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: #D8E3EB; -fx-border-radius: 12px; -fx-padding: 16px;">
-
-                                    <HBox alignment="CENTER_LEFT">
-                                        <Label text="Household"
-                                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
-
-                                        <Region HBox.hgrow="ALWAYS" />
-
-                                        <Hyperlink text="Edit"
-                                                   onAction="#editHousehold"
-                                                   style="-fx-text-fill: #008681; -fx-font-size: 12px;" />
-                                    </HBox>
-
-                                    <Label fx:id="householdLabel"
-                                           wrapText="true"
-                                           minHeight="-Infinity"
-                                           maxWidth="Infinity"
-                                           style="-fx-font-size: 13px; -fx-text-fill: #587083;" />
-                                </VBox>
-
-                                <!-- Location -->
-                                <VBox spacing="10"
-                                      minHeight="-Infinity"
-                                      style="-fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: #D8E3EB; -fx-border-radius: 12px; -fx-padding: 16px;">
-
-                                    <HBox alignment="CENTER_LEFT">
-                                        <Label text="Location &amp; safe handoff"
-                                               wrapText="true"
-                                               minHeight="-Infinity"
-                                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
-
-                                        <Region HBox.hgrow="ALWAYS" />
-
-                                        <Hyperlink text="Edit"
-                                                   onAction="#editLocation"
-                                                   style="-fx-text-fill: #008681; -fx-font-size: 12px;" />
-                                    </HBox>
-
-                                    <Label fx:id="handoffLabel"
-                                           wrapText="true"
-                                           minHeight="-Infinity"
-                                           maxWidth="Infinity"
-                                           style="-fx-font-size: 13px; -fx-text-fill: #587083;" />
-                                </VBox>
-
-                                <!-- Safe contact -->
-                                <VBox spacing="10"
-                                      minHeight="-Infinity"
-                                      style="-fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: #D8E3EB; -fx-border-radius: 12px; -fx-padding: 16px;">
-
-                                    <HBox alignment="CENTER_LEFT">
-                                        <Label text="Safe contact"
-                                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #142D45;" />
-
-                                        <Region HBox.hgrow="ALWAYS" />
-
-                                        <Hyperlink text="Edit"
-                                                   onAction="#editContact"
-                                                   style="-fx-text-fill: #008681; -fx-font-size: 12px;" />
-                                    </HBox>
-
-                                    <Label fx:id="contactLabel"
-                                           wrapText="true"
-                                           minHeight="-Infinity"
-                                           maxWidth="Infinity"
-                                           style="-fx-font-size: 13px; -fx-text-fill: #587083;" />
-                                </VBox>
-
-                                <Label fx:id="originalNoteLabel"
-                                       visible="false"
-                                       managed="false"
-                                       wrapText="true"
-                                       minHeight="-Infinity"
-                                       maxWidth="Infinity"
-                                       style="-fx-font-size: 12px; -fx-text-fill: #587083;" />
+                                <Button fx:id="editRequestButton"
+                                        text="Edit request"
+                                        onAction="#beginEdit"
+                                        maxWidth="Infinity"
+                                        style="-fx-background-color: #008681; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 14px; -fx-min-height: 50px; -fx-cursor: hand;" />
 
                                 <Button fx:id="cancelRequestButton"
                                         text="Cancel request"
                                         onAction="#askCancel"
                                         maxWidth="Infinity"
                                         style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-color: #D8E3EB; -fx-border-radius: 8px; -fx-text-fill: #BB303A; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 13px; -fx-min-height: 48px; -fx-cursor: hand;" />
+
+                                <Label text="If your situation becomes an emergency, call 911 in the US. Do not wait for an in-app update."
+                                       wrapText="true"
+                                       minHeight="-Infinity"
+                                       maxWidth="Infinity"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #587083;" />
                             </VBox>
 
                             <!-- SCREEN 14: EDIT REQUEST -->
@@ -574,42 +504,21 @@
             </ScrollPane>
         </center>
 
-        <!-- Fixed bottom navigation -->
+        <!-- Fixed bottom navigation (same as the other screens) -->
         <bottom>
-            <HBox alignment="CENTER"
-                  style="-fx-background-color: white; -fx-border-color: #D8E3EB transparent transparent transparent; -fx-padding: 10px;">
-
-                <Button text="⌂&#10;Home"
-                        onAction="#openHome"
-                        HBox.hgrow="ALWAYS"
-                        maxWidth="Infinity"
-                        prefWidth="90"
-                        minWidth="0"
-                        style="-fx-background-color: transparent; -fx-font-size: 11px; -fx-min-height: 52px; -fx-text-fill: #587083;" />
-
-                <Button text="▤&#10;Requests"
-                        onAction="#openRequests"
-                        HBox.hgrow="ALWAYS"
-                        maxWidth="Infinity"
-                        prefWidth="90"
-                        minWidth="0"
-                        style="-fx-background-color: transparent; -fx-font-size: 11px; -fx-min-height: 52px; -fx-text-fill: #008681; -fx-font-weight: bold;" />
-
-                <Button text="◇&#10;Safety"
-                        onAction="#openSafety"
-                        HBox.hgrow="ALWAYS"
-                        maxWidth="Infinity"
-                        prefWidth="90"
-                        minWidth="0"
-                        style="-fx-background-color: transparent; -fx-font-size: 11px; -fx-min-height: 52px; -fx-text-fill: #587083;" />
-
-                <Button text="♙&#10;Account"
-                        onAction="#openAccount"
-                        HBox.hgrow="ALWAYS"
-                        maxWidth="Infinity"
-                        prefWidth="90"
-                        minWidth="0"
-                        style="-fx-background-color: transparent; -fx-font-size: 11px; -fx-min-height: 52px; -fx-text-fill: #587083;" />
+            <HBox styleClass="nav-bar" alignment="CENTER" stylesheets="@styles.css">
+                <Button styleClass="nav-button" text="Home" onAction="#openHome" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                    <graphic><SVGPath styleClass="nav-icon" content="M 1 10 L 11 1 L 21 10 M 4 8 L 4 21 L 9 21 L 9 14 L 13 14 L 13 21 L 18 21 L 18 8" /></graphic>
+                </Button>
+                <Button styleClass="nav-button, nav-active" text="Requests" onAction="#openRequests" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                    <graphic><SVGPath styleClass="nav-icon" content="M 5 3 L 2 3 L 2 21 L 18 21 L 18 3 L 15 3 M 5 1 L 15 1 L 15 5 L 5 5 Z M 6 10 L 14 10 M 6 14 L 14 14" /></graphic>
+                </Button>
+                <Button styleClass="nav-button" text="Safety" onAction="#openSafety" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                    <graphic><SVGPath styleClass="nav-icon" content="M 11 1 L 20 5 L 18 15 L 11 22 L 4 15 L 2 5 Z M 7 11 L 10 14 L 15 8" /></graphic>
+                </Button>
+                <Button styleClass="nav-button" text="Account" onAction="#openAccount" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="90">
+                    <graphic><SVGPath styleClass="nav-icon" content="M 15 6 A 5 5 0 1 1 5 6 A 5 5 0 1 1 15 6 Z M 1 22 C 1 11 19 11 19 22" /></graphic>
+                </Button>
             </HBox>
         </bottom>
     </BorderPane>

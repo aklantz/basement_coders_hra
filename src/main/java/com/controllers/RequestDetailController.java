@@ -31,6 +31,9 @@ import javafx.scene.control.TextInputControl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.shape.Circle;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
@@ -66,6 +69,12 @@ public class RequestDetailController {
     @FXML private Label handoffLabel;
     @FXML private Label contactLabel;
     @FXML private Label originalNoteLabel;
+
+    @FXML private Label submittedLabel;
+    @FXML private VBox stepsBox;
+    @FXML private Label descriptionLabel;
+    @FXML private Label attachmentsLabel;
+    @FXML private Label latestLabel;
 
     @FXML private Label editNeedsSummary;
     @FXML private Label editHouseholdSummary;
@@ -307,33 +316,44 @@ public class RequestDetailController {
         );
 
         referenceLabel.setText(
-                selected.getRequestId()
-                + " · Submitted "
-                + date(selected)
+                "Updates for HT-" + RequestInfo.reference(selected)
+                + " appear here."
         );
+
+        submittedLabel.setText("Submitted " + date(selected));
 
         statusLabel.setText(status(selected));
 
+        // "Charleston, SC 29403" becomes "Charleston, SC"
         locationLabel.setText(
-                value(
-                        selected.getStreetAddress(),
-                        "Location not recorded"
-                )
+                RequestInfo.city(selected).replaceAll("\\s*\\d{5}(-\\d{4})?$", "")
         );
 
-        needsLabel.setText(needSummary(data));
-        householdLabel.setText(householdSummary(data));
+        needsLabel.setText(
+                RequestInfo.needs(selected) + "\n" + urgencyLine(data)
+        );
+
+        String access = data.getProperty("accessibility", "").trim();
+        householdLabel.setText(
+                RequestInfo.household(selected)
+                + (access.isEmpty() ? "" : "\n" + access)
+        );
+
+        descriptionLabel.setText(
+                value(RequestInfo.situation(selected), "No description added.")
+        );
 
         handoffLabel.setText(
-                selected.getStreetAddress()
+                value(selected.getStreetAddress(), "Address not recorded")
                 + "\n"
                 + value(
                         data.getProperty("instructions"),
-                        "Pickup instructions not recorded"
+                        "No handoff instructions added."
                 )
         );
 
-        contactLabel.setText(contactSummary(data));
+        contactLabel.setText(safeContact(data));
+        attachmentsLabel.setText("None");
 
         String original = data.getProperty("originalNote", "");
 
@@ -343,13 +363,14 @@ public class RequestDetailController {
                         : "Original saved note\n" + original
         );
 
-        shown(originalNoteLabel, !original.isEmpty());
+        shown(originalNoteLabel, false); // the note now shows under Description
 
         progressLabel.setText(progress(selected));
+        showSteps(selected);
 
         updateTitle.setText(
                 changeable
-                        ? "No coordinator assigned yet"
+                        ? "Your request is waiting for review"
                         : "Current request status"
         );
 
@@ -358,8 +379,9 @@ public class RequestDetailController {
         String update;
 
         if (changeable) {
-            update = "Updates will appear here. Review times and "
-                    + "assistance are not guaranteed.";
+            update = "No coordinator is assigned yet. You’ll see changes "
+                    + "here. There is no guaranteed review time or "
+                    + "assistance.";
         } else if (ResidentRequests.isCancelled(selected)) {
             update = "You cancelled this request. "
                     + "It is no longer awaiting review.";
@@ -377,7 +399,105 @@ public class RequestDetailController {
                 + update
         );
 
+        latestLabel.setText(
+                ResidentRequests.isCancelled(selected)
+                        ? "You cancelled this request."
+                        : coordinator.isEmpty()
+                                ? "Coordinator contact will appear here when "
+                                  + "assistance is assigned."
+                                : "Your coordinator is " + coordinator + "."
+        );
+
         pageScroll.setVvalue(0);
+    }
+
+    /** "Needed today · Non-emergency" */
+    private static String urgencyLine(Properties data) {
+        String urgency = data.getProperty("urgencyText", "");
+        if ("Today".equals(urgency)) {
+            return "Needed today · Non-emergency";
+        }
+        if ("Within the next few days".equals(urgency)) {
+            return "Needed within the next few days · Non-emergency";
+        }
+        return "Non-emergency";
+    }
+
+    /** "Elena Morales · (813) 555-0142", then method and contact times. */
+    private String safeContact(Properties data) {
+        String phone = data.getProperty("phone", "").trim();
+        if (phone.isEmpty() && selected.getRequester() != null) {
+            phone = value(selected.getRequester().getPhoneNumber(), "");
+        }
+        String text = RequestInfo.residentName(selected)
+                + (phone.isEmpty() ? "" : " · " + phone);
+        String method = data.getProperty("contactText", "").trim();
+        String time = data.getProperty("safeTime", "").trim();
+        if (!method.isEmpty() && !"Not recorded".equals(method)) {
+            text += "\n" + method;
+        }
+        if (!time.isEmpty()) {
+            text += "\n" + time;
+        }
+        return text;
+    }
+
+    /** Draws the four progress steps from the prototype. */
+    private void showSteps(AidRequest request) {
+        stepsBox.getChildren().clear();
+
+        String created = request.getCreatedAt() == null
+                ? ""
+                : " · " + DateTimeFormatter.ofPattern("MMM d, h:mm a", Locale.US)
+                        .format(request.getCreatedAt());
+
+        String[] names = {
+            "Submitted" + created,
+            "Coordinator review",
+            "Assistance assigned",
+            "Receipt confirmed"
+        };
+
+        int done = 1;
+        RequestStatus state = request.getStatus();
+        if (ResidentRequests.isCancelled(request)) {
+            names[1] = "Cancelled by requester";
+            done = 2;
+        } else if (state == RequestStatus.ASSIGNED
+                || state == RequestStatus.IN_PROGRESS) {
+            done = 3;
+        } else if (state == RequestStatus.FULFILLED
+                || state == RequestStatus.CLOSED) {
+            done = 4;
+        }
+
+        for (int i = 0; i < names.length; i++) {
+            boolean filled = i < done;
+
+            Circle dot = new Circle(7);
+            dot.setStyle(filled
+                    ? "-fx-fill: #008681;"
+                    : "-fx-fill: white; -fx-stroke: #C5D2DC; -fx-stroke-width: 2;");
+
+            Label name = new Label(names[i]);
+            name.setStyle(filled && i == done - 1
+                    ? "-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #142D45;"
+                    : "-fx-font-size: 13px; -fx-text-fill: #587083;");
+
+            HBox row = new HBox(14, dot, name);
+            row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+            stepsBox.getChildren().add(row);
+
+            if (i < names.length - 1) {
+                Region line = new Region();
+                line.setMinSize(2, 18);
+                line.setMaxSize(2, 18);
+                line.setStyle("-fx-background-color: #D8E3EB;");
+                HBox gap = new HBox(line);
+                gap.setStyle("-fx-padding: 0 0 0 6;");
+                stepsBox.getChildren().add(gap);
+            }
+        }
     }
 
     @FXML
@@ -489,7 +609,7 @@ public class RequestDetailController {
         pageTitle.setText("Edit request");
 
         referenceLabel.setText(
-                selected.getRequestId()
+                "HT-" + RequestInfo.reference(selected)
                 + " · Update only the sections you need."
         );
 
